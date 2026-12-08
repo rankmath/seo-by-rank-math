@@ -292,7 +292,7 @@ trait Content_AI {
 			function ( $item ) use ( $endpoint ) {
 				return [
 					'key'    => $endpoint,
-					'output' => $item,
+					'output' => self::sanitize_output( $item ),
 				];
 			},
 			$output
@@ -304,6 +304,28 @@ trait Content_AI {
 		update_option( self::$output_key, $outputs, false );
 
 		return self::get_outputs();
+	}
+
+	/**
+	 * Sanitize the HTML fields of a saved output.
+	 *
+	 * @param mixed  $item Output item.
+	 * @param string $key  Field name of the item.
+	 *
+	 * @return mixed
+	 */
+	public static function sanitize_output( $item, $key = '' ) {
+		if ( in_array( $key, [ 'warning', 'question', 'answer' ], true ) ) {
+			return is_string( $item ) ? wp_kses_post( $item ) : '';
+		}
+
+		if ( is_array( $item ) ) {
+			foreach ( $item as $field => $value ) {
+				$item[ $field ] = self::sanitize_output( $value, $field );
+			}
+		}
+
+		return $item;
 	}
 
 	/**

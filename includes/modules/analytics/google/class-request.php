@@ -10,7 +10,6 @@
 
 namespace RankMath\Google;
 
-use RankMath\Helper;
 use WP_Error;
 use RankMath\Helpers\Schedule;
 
@@ -184,7 +183,7 @@ class Request {
 					wp_kses_post( __( 'There is a problem with the Google auth token. Please <a href="%1$s" class="button button-link rank-math-reconnect-google">reconnect your app</a>', 'seo-by-rank-math' ) ),
 					wp_nonce_url( admin_url( 'admin.php?reconnect=google' ), 'rank_math_reconnect_google' )
 				);
-				$this->log_response( $http_verb, $url, $args, '', '', '', date( 'Y-m-d H:i:s' ) . ': Google auth token has been expired or is invalid' );
+				$this->log_response( $http_verb, $url, $args, '', '', '' );
 			}
 			return;
 		}
@@ -246,62 +245,9 @@ class Request {
 	 * @param array|WP_Error $response           make_request response.
 	 * @param string         $formatted_response Formatted response.
 	 * @param array          $params             Parameters.
-	 * @param string         $text               Text to append at the end of the response.
 	 */
-	private function log_response( $http_verb = '', $url = '', $args = [], $response = [], $formatted_response = '', $params = [], $text = '' ) {
+	private function log_response( $http_verb = '', $url = '', $args = [], $response = [], $formatted_response = '', $params = [] ) {
 		do_action( 'rank_math/analytics/log', $http_verb, $url, $args, $response, $formatted_response, $params );
-
-		if ( ! apply_filters( 'rank_math/analytics/log_response', false ) ) {
-			return;
-		}
-
-		$uploads = wp_upload_dir();
-		$file    = $uploads['basedir'] . '/rank-math/analytics-debug.log';
-
-		$wp_filesystem = Helper::get_filesystem();
-
-		// Create log file if it doesn't exist.
-		$wp_filesystem->touch( $file );
-
-		// Not writable? Bail.
-		if ( ! $wp_filesystem->is_writable( $file ) ) {
-			return;
-		}
-
-		$message  = '********************************' . PHP_EOL;
-		$message .= date( 'Y-m-d h:i:s' ) . PHP_EOL;
-
-		$tokens = Authentication::tokens();
-		if ( ! empty( $tokens ) && is_array( $tokens ) && isset( $tokens['expire'] ) ) {
-			$message .= 'Expiry: ' . date( 'Y-m-d h:i:s', $tokens['expire'] ) . PHP_EOL;
-			$message .= 'Expiry Readable: ' . human_time_diff( $tokens['expire'] ) . PHP_EOL;
-		}
-
-		$message .= $text . PHP_EOL;
-
-		if ( is_wp_error( $response ) ) {
-			$message .= '<span class="fail">FAIL</span>' . PHP_EOL;
-			$message .= 'WP_Error: ' . $response->get_error_message() . PHP_EOL;
-		} elseif ( 200 !== wp_remote_retrieve_response_code( $response ) ) {
-			$message .= '<span class="fail">FAIL</span>' . PHP_EOL;
-		} elseif ( isset( $formatted_response['error_description'] ) ) {
-			$message .= '<span class="fail">FAIL</span>' . PHP_EOL;
-			$message .= 'Bad Request' === $formatted_response['error_description'] ?
-			esc_html__( 'Bad request. Please check the code.', 'seo-by-rank-math' ) : $formatted_response['error_description'];
-		} else {
-			$message .= '<span class="pass">PASS</span>' . PHP_EOL;
-		}
-		$message .= 'REQUEST: ' . $http_verb . ' > ' . $url . PHP_EOL;
-		$message .= 'REQUEST_PARAMETERS: ' . wp_json_encode( $params ) . PHP_EOL;
-		$message .= 'REQUEST_API_ARGUMENTS: ' . wp_json_encode( $args ) . PHP_EOL;
-		$message .= 'RESPONSE_CODE: ' . wp_remote_retrieve_response_code( $response ) . PHP_EOL;
-		$message .= 'RESPONSE_CODE_MESSAGE: ' . wp_remote_retrieve_body( $response ) . PHP_EOL;
-		$message .= 'RESPONSE_FORMATTED: ' . wp_json_encode( $formatted_response ) . PHP_EOL;
-		$message .= 'ORIGINAL_RESPONSE: ' . wp_json_encode( $response ) . PHP_EOL;
-		$message .= '================================' . PHP_EOL;
-		$message .= $wp_filesystem->get_contents( $file );
-
-		$wp_filesystem->put_contents( $file, $message );
 	}
 
 	/**

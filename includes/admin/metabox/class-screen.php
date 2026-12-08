@@ -12,6 +12,7 @@ namespace RankMath\Admin\Metabox;
 
 use RankMath\KB;
 use RankMath\Helper;
+use RankMath\Rest\Sanitize;
 use RankMath\Traits\Meta;
 use RankMath\Traits\Hooker;
 use RankMath\Helpers\Locale;
@@ -210,7 +211,7 @@ class Screen implements IScreen {
 
 		$title      = $id ? Helper::get_post_meta( 'title', $id ) : Helper::get_settings( 'titles.homepage_title' );
 		$desc       = $id ? Helper::get_post_meta( 'description', $id ) : Helper::get_settings( 'titles.homepage_description', '' );
-		$keywords   = $id ? Helper::get_post_meta( 'focus_keyword', $id ) : '';
+		$keywords   = Sanitize::sanitize_focus_keyword( $id ? Helper::get_post_meta( 'focus_keyword', $id ) : '' );
 		$breadcrumb = $id ? Helper::get_post_meta( 'breadcrumb_title', $id ) : Helper::get_settings( 'general.breadcrumbs_home_label' );
 		$fb_title   = $id ? Helper::get_post_meta( 'facebook_title', $id ) : Helper::get_settings( 'titles.homepage_facebook_title', '' );
 		$fb_desc    = $id ? Helper::get_post_meta( 'facebook_description', $id ) : Helper::get_settings( 'titles.homepage_facebook_description', '' );
@@ -297,6 +298,9 @@ class Screen implements IScreen {
 		foreach ( $keys as $id => $key ) {
 			$data[ $id ] = $this->get_meta( $object_type, $object_id, 'rank_math_' . $key );
 		}
+
+		// Also clean values stored before the focus keyword sanitizer existed.
+		$data['focusKeywords'] = Sanitize::sanitize_focus_keyword( $data['focusKeywords'] );
 
 		// Robots.
 		$data['robots'] = $this->normalize_robots( $this->get_meta( $object_type, $object_id, 'rank_math_robots' ) );

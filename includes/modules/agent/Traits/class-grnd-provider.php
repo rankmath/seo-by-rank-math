@@ -146,7 +146,7 @@ trait Grnd_Provider {
 	 * @return array<string, string>|null
 	 */
 	protected function get_wap_permissions( $product ) {
-		if ( ! method_exists( '\WapClient', 'get_permissions' ) ) {
+		if ( ! class_exists( '\WapClient' ) || ! method_exists( '\WapClient', 'get_permissions' ) ) {
 			return null;
 		}
 

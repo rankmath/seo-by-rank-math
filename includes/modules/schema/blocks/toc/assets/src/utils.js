@@ -157,6 +157,8 @@ export function GetLatestHeadings( headings, excludeHeadings ) {
 					isUpdated: ! isUndefined( currentHeading.isUpdated ) ? currentHeading.isUpdated : false,
 					isGeneratedLink,
 				} )
+
+				return anchor
 			}
 
 			for ( const blockClientId of allBlockClientIds ) {
@@ -242,7 +244,13 @@ export function GetLatestHeadings( headings, excludeHeadings ) {
 					}
 
 					const headingText = ! isEmpty( headingAttributes.content.text ) ? headingAttributes.content.text : headingAttributes.content
-					pushHeadingEntry( blockClientId, headingAttributes.level, headingText, headingAttributes.anchor )
+					const anchor = pushHeadingEntry( blockClientId, headingAttributes.level, headingText, headingAttributes.anchor )
+
+					// Write the anchor back onto the heading block so it is saved as the heading's id
+					// and the TOC link has a target on the front end.
+					if ( anchor ) {
+						headingAttributes.anchor = anchor
+					}
 				}
 			}
 

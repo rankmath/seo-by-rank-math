@@ -73,7 +73,7 @@ class App_Password_Cleanup {
 	 */
 	private static function delete_credentials() {
 		// Since wap-client 2.6.0; also covers the per-site uuid keys and WAP passwords no site tracks.
-		if ( method_exists( 'WapClient', 'revoke_app_passwords' ) ) {
+		if ( class_exists( '\WapClient' ) && method_exists( '\WapClient', 'revoke_app_passwords' ) ) {
 			\WapClient::revoke_app_passwords( self::PRODUCT );
 		} else {
 			self::delete_legacy_credentials();

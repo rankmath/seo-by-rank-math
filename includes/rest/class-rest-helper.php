@@ -12,6 +12,7 @@ namespace RankMath\Rest;
 
 use WP_Error;
 use RankMath\Helper;
+use RankMath\Helpers\Str;
 use RankMath\Helpers\DB as DB_Helper;
 
 defined( 'ABSPATH' ) || exit;
@@ -84,12 +85,61 @@ class Rest_Helper {
 		$object_id   = $request->get_param( 'objectID' );
 		$object_type = $request->get_param( 'objectType' );
 
-		if ( in_array( $object_type, [ 'post', 'term', 'user' ], true ) ) {
-			$method = "get_{$object_type}_permissions_check";
-			return self::$method( $request );
+		if ( ! in_array( $object_type, [ 'post', 'term', 'user' ], true ) ) {
+			return false;
 		}
 
-		return false;
+		// Being able to edit the object (e.g. one's own profile) is not enough.
+		if ( ! self::has_metabox_capability() ) {
+			return new WP_Error(
+				'rest_forbidden',
+				__( 'Sorry, you are not allowed to edit SEO meta.', 'seo-by-rank-math' ),
+				[ 'status' => rest_authorization_required_code() ]
+			);
+		}
+
+		$method = "get_{$object_type}_permissions_check";
+		return self::$method( $request );
+	}
+
+	/**
+	 * Whether the current user has any On-Page capability, i.e. can see the metabox.
+	 *
+	 * @return bool
+	 */
+	public static function has_metabox_capability() {
+		return Helper::has_cap( 'onpage_general' ) ||
+			Helper::has_cap( 'onpage_advanced' ) ||
+			Helper::has_cap( 'onpage_snippet' ) ||
+			Helper::has_cap( 'onpage_social' );
+	}
+
+	/**
+	 * Whether the current user has the On-Page capability for the metabox tab
+	 * the meta key belongs to.
+	 *
+	 * @param string $meta_key Full meta key, e.g. rank_math_robots.
+	 *
+	 * @return bool
+	 */
+	public static function can_edit_meta_key( $meta_key ) {
+		$key = (string) preg_replace( '/^rank_math_/', '', $meta_key );
+
+		$capability = 'onpage_general';
+		if ( in_array( $key, [ 'robots', 'advanced_robots', 'canonical_url', 'breadcrumb_title' ], true ) ) {
+			$capability = 'onpage_advanced';
+		} elseif ( Str::starts_with( 'facebook_', $key ) || Str::starts_with( 'twitter_', $key ) ) {
+			$capability = 'onpage_social';
+		} elseif (
+			Str::starts_with( 'snippet_', $key ) ||
+			'rich_snippet' === $key ||
+			Str::starts_with( 'schema', $key ) ||
+			Str::starts_with( 'delete_', $key )
+		) {
+			$capability = 'onpage_snippet';
+		}
+
+		return Helper::has_cap( $capability );
 	}
 
 	/**

@@ -2,10 +2,10 @@
 Contributors: rankmath
 Plugin link: https://rankmath.com/?utm_source=LP&utm_campaign=WP
 Tags: seo, google search console, schema, redirection, xml sitemap
-Tested up to: 7.1
+Tested up to: 7.2
 Requires at least: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.283
+Stable tag: 1.0.284
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -441,12 +441,10 @@ Terms of service: https://developers.facebook.com/terms/
 
 == Changelog ==
 
-= 1.0.283 [Nov 25, 2026] =
-- Added Compatibility with the [Divi 5 editor](https://rankmath.com/blog/divi-seo/), so the SEO meta box now works in both Divi 4 and Divi 5.
-- Improved the handling of [Content AI](https://rankmath.com/kb/content-ai-overview/) connection data and permissions.
-- Fixed the post Save button, which was not activated after changing the Redirect settings in the [Advanced Tab](https://rankmath.com/kb/advanced-tab/#redirect) of the Rank Math meta box.
-- Fixed the Links Per Sitemap option in the [Sitemap settings](https://rankmath.com/kb/configure-sitemaps/), which could be set below 1 previously.
-- Fixed a UI issue with the SEO test category score badge.
+= 1.0.284 [Dec 8, 2026] =
+- Fixed anchor links in the [Table of Contents Block](https://rankmath.com/kb/table-of-contents-block/), which were not working because IDs were not being added to the headings.
+- Fixed Compatibility issue with [Polylang](https://rankmath.com/kb/polylang-compatibility/) where the canonical URL of secondary-language homepages and posts pages was incorrect.
+- Strengthened the security of the plugin. Thanks to [Patchstack](https://patchstack.com/) for revealing it responsibly.
 
 
 Full changelog can be found here - **[Rank Math changelog](https://rankmath.com/changelog/?utm_source=Plugin&utm_medium=Changelog&utm_campaign=WP)**
