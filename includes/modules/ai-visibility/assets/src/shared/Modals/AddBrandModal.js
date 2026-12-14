@@ -99,7 +99,7 @@ const PlatformRow = ( { platform, checked, onChange, disabled } ) => {
  * @param {Array}         [props.locales=[]]         Locale options injected from PHP via wp_localize_script.
  * @param {Array}         [props.languages=[]]       Output language options injected from PHP via wp_localize_script.
  * @param {string}        [props.defaultLanguage=''] Default language for a new brand (site language), injected from PHP.
- * @param {Array}         [props.intervals=[]]       { label, value, disabled } options injected from PHP via wp_localize_script.
+ * @param {Array}         [props.intervals=[]]       { label, value, disabled } options; empty hides the field.
  * @param {Object}        [props.platforms={}]       AI platform registry injected from PHP.
  * @param {number}        [props.maxPlatforms=1]     Platforms selectable on the current plan.
  * @return {JSX.Element} Brand add/edit dialog.
@@ -268,6 +268,8 @@ const AddBrandModal = ( {
 
 	// ── Save ─────────────────────────────────────────────────────────────────
 
+	const hasIntervalChoice = intervals.length > 0
+
 	const handleSave = () => {
 		const newErrors = validate()
 		if ( Object.keys( newErrors ).length > 0 ) {
@@ -280,7 +282,7 @@ const AddBrandModal = ( {
 			description: form.description.trim(),
 			locale: form.locale,
 			language: form.language,
-			interval: form.interval,
+			...( hasIntervalChoice ? { interval: form.interval } : {} ),
 			platforms: form.platforms,
 		} )
 	}
@@ -408,17 +410,19 @@ const AddBrandModal = ( {
 				</div>
 
 				{ /* Interval */ }
-				<div className={ `${ ns }__field` }>
-					<SelectControl
-						label={ __( 'Frequency of analyses', 'seo-by-rank-math' ) }
-						value={ form.interval }
-						options={ intervals }
-						onChange={ set( 'interval' ) }
-						disabled={ isSaving }
-						__next40pxDefaultSize={ true }
-						__nextHasNoMarginBottom={ true }
-					/>
-				</div>
+				{ hasIntervalChoice && (
+					<div className={ `${ ns }__field` }>
+						<SelectControl
+							label={ __( 'Frequency of analyses', 'seo-by-rank-math' ) }
+							value={ form.interval }
+							options={ intervals }
+							onChange={ set( 'interval' ) }
+							disabled={ isSaving }
+							__next40pxDefaultSize={ true }
+							__nextHasNoMarginBottom={ true }
+						/>
+					</div>
+				) }
 
 				{ /* AI Platforms */ }
 				<div className={ `${ ns }__field` }>

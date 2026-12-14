@@ -16,6 +16,7 @@ import { useState, useEffect, useCallback } from '@wordpress/element'
 import { TableSkeleton } from '@rank-math/components'
 import { getQueries, updateQuery, generateQueries } from '../shared/services/api/aiVisibilityApi'
 import { LoadingButton, StatusToggle, EmptyState, DataTable } from '../shared/components'
+import { useAccountContext, isPlanLimitError } from '../shared/context/AccountContext'
 import { ConfirmModal } from '../shared/Modals'
 import { formatLongDate } from '../utils/formatDate'
 import './QueriesTable.scss'
@@ -59,8 +60,15 @@ const QueriesTable = ( { brandId } ) => {
 		fetchQueries()
 	}, [ fetchQueries ] )
 
+	const { isFree, can, openUpsell } = useAccountContext()
+
 	const handleToggleStatus = useCallback( async ( query, newValue ) => {
 		if ( ! brandId ) {
+			return
+		}
+
+		if ( ! can( 'edit_queries' ) ) {
+			openUpsell( 'edit_queries' )
 			return
 		}
 
@@ -72,7 +80,10 @@ const QueriesTable = ( { brandId } ) => {
 
 		try {
 			await updateQuery( brandId, query.id, { enabled: newValue } )
-		} catch {
+		} catch ( err ) {
+			if ( isFree && isPlanLimitError( err ) ) {
+				openUpsell( 'edit_queries' )
+			}
 			setQueries( ( prev ) => {
 				const reverted = prev.map( ( q ) => q.id === query.id ? { ...q, enabled: query.enabled } : q )
 				return [ ...reverted ].sort( ( a, b ) => queryOrder.indexOf( a.id ) - queryOrder.indexOf( b.id ) )
@@ -80,7 +91,7 @@ const QueriesTable = ( { brandId } ) => {
 		} finally {
 			setTogglingId( null )
 		}
-	}, [ brandId ] )
+	}, [ brandId, isFree, can, openUpsell ] )
 
 	const handleRegenerateQueries = useCallback( async () => {
 		if ( ! brandId ) {
@@ -93,13 +104,16 @@ const QueriesTable = ( { brandId } ) => {
 		try {
 			const data = await generateQueries( brandId )
 			setQueries( Array.isArray( data?.queries ) ? data.queries : [] )
-		} catch {
+		} catch ( err ) {
+			if ( isFree && isPlanLimitError( err ) ) {
+				openUpsell( 'regenerate_queries' )
+			}
 			await fetchQueries()
 		} finally {
 			setIsRegenerating( false )
 			setLoading( false )
 		}
-	}, [ brandId, fetchQueries ] )
+	}, [ brandId, fetchQueries, isFree, openUpsell ] )
 
 	return (
 		<div className={ ns }>
@@ -108,7 +122,13 @@ const QueriesTable = ( { brandId } ) => {
 			<div className={ `${ ns }__toolbar` }>
 				<LoadingButton
 					variant="secondary"
-					onClick={ () => queries.length > 0 ? setRegenConfirm( true ) : handleRegenerateQueries() }
+					onClick={ () => {
+						if ( ! can( 'generate_queries' ) ) {
+							openUpsell( 'regenerate_queries' )
+							return
+						}
+						return queries.length > 0 ? setRegenConfirm( true ) : handleRegenerateQueries()
+					} }
 					isLoading={ isRegenerating }
 					loadingLabel={ __( 'Regenerating…', 'seo-by-rank-math' ) }
 					iconLeft={ <span className="dashicons dashicons-update" aria-hidden="true" /> }

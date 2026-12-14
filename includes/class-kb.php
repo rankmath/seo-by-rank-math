@@ -31,6 +31,7 @@ class KB {
 		'free-account'                    => 'https://rankmath.com/my-account/',
 		'support'                         => 'https://rankmath.com/support/',
 		'pro'                             => 'https://rankmath.com/pricing/',
+		'my-websites'                     => 'https://rankmath.com/my-account/websites/',
 		'ai-pricing'                      => 'https://rankmath.com/ai/pricing/',
 		'site-checkout'                   => 'https://rankmath.com/site-checkout/',
 		'changelog'                       => 'https://rankmath.com/changelog/',

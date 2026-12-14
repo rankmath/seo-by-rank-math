@@ -34,15 +34,24 @@ const getBrandUrl = ( url ) => {
  * @param {Object}   props
  * @param {Object}   props.brand
  * @param {Function} [props.onEdit]
+ * @param {boolean}  [props.isTracked=true] False on the free plan.
  * @return {JSX.Element} Rendered component.
  */
 const BrandHeader = ( {
 	brand,
 	onEdit = () => {},
+	isTracked = true,
 } ) => {
 	const ns = 'rank-math-ai-visibility-brand-header'
 
 	const isActive = brand?.status === 'active'
+
+	let status = isActive ? 'active' : 'inactive'
+	let statusLabel = isActive ? __( 'Active', 'seo-by-rank-math' ) : __( 'Inactive', 'seo-by-rank-math' )
+	if ( ! isTracked ) {
+		status = 'not-tracked'
+		statusLabel = __( 'Not tracked', 'seo-by-rank-math' )
+	}
 
 	return (
 		<div className={ ns }>
@@ -89,8 +98,8 @@ const BrandHeader = ( {
 						</div>
 
 						<div className={ `${ ns }__meta-row` }>
-							<span className={ `${ ns }__status ${ ns }__status--${ isActive ? 'active' : 'inactive' }` }>
-								{ isActive ? __( 'Active', 'seo-by-rank-math' ) : __( 'Inactive', 'seo-by-rank-math' ) }
+							<span className={ `${ ns }__status ${ ns }__status--${ status }` }>
+								{ statusLabel }
 							</span>
 							{ brand.last_analyzed && (
 								<span className={ `${ ns }__last-analysis` }>

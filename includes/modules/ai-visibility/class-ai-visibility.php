@@ -40,5 +40,6 @@ class AI_Visibility {
 		( new Api\Brands_Controller() )->register_routes();
 		( new Api\Trial_Controller() )->register_routes();
 		( new Api\Checkout_Controller() )->register_routes();
+		( new Api\Account_Controller() )->register_routes();
 	}
 }

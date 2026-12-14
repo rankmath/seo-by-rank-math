@@ -1,0 +1,208 @@
+/**
+ * FreeUpsellModal — matches the rankmath.com site-limit modal. Anchored on the modal
+ * frame (rendered outside the app root) so WordPress' heading, `p` and modal styles don't apply.
+ */
+
+$ns: '.rank-math-ai-visibility-free-upsell';
+
+.components-modal__frame#{ $ns } {
+	width:          700px;
+	max-width:      calc(100vw - 32px);
+	border-radius:  6px;
+	font-family:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	font-size:      14px;
+	line-height:    1.5;
+	letter-spacing: 0.035px;
+	color:          #3c4250;
+
+	.components-modal__content {
+		position:   relative;
+		margin-top: 0;
+		padding:    0;
+	}
+
+	#{ $ns }__close.components-button {
+		position:      absolute;
+		top:           clamp(8px, calc(8px + 8 * (100vw - 360px) / 1080), 16px);
+		right:         clamp(8px, calc(8px + 8 * (100vw - 360px) / 1080), 16px);
+		z-index:       1;
+		height:        auto;
+		padding:       8px;
+		border-radius: 6px;
+		color:         #3b4a5f;
+
+		&:hover {
+			background: #eef0f3;
+		}
+	}
+
+	#{ $ns }__body {
+		display:        flex;
+		flex-direction: column;
+		gap:            24px;
+		padding:        clamp(16px, calc(16px + 32 * (100vw - 360px) / 1080), 48px);
+	}
+
+	#{ $ns }__title {
+		margin:         0 0 -16px;
+		padding:        0 40px 0 0;
+		font-size:      clamp(14px, calc(14px + 10 * (100vw - 360px) / 1080), 24px);
+		font-weight:    700;
+		line-height:    1.3;
+		letter-spacing: 0.04px;
+		color:          #3c4250;
+	}
+
+	#{ $ns }__intro {
+		margin:      0;
+		font-size:   14px;
+		line-height: 1.5;
+		color:       #3c4250;
+	}
+
+	#{ $ns }__checks {
+		display:        flex;
+		flex-direction: column;
+		gap:            8px;
+		margin:         -8px 0 0;
+		padding:        0;
+		list-style:     none;
+
+		li {
+			display:     flex;
+			align-items: center;
+			gap:         8px;
+			margin:      0;
+			font-size:   14px;
+			line-height: 1.5;
+			color:       #3c4250;
+		}
+
+		svg {
+			flex-shrink: 0;
+			fill:        #2e7d32;
+		}
+	}
+
+	#{ $ns }__plans {
+		overflow:      hidden;
+		border:        1px solid #e2e6ea;
+		border-radius: 6px;
+	}
+
+	#{ $ns }__plan {
+		display:     flex;
+		align-items: center;
+		gap:         16px;
+		padding:     16px;
+
+		& + #{ $ns }__plan {
+			border-top: 1px solid #e2e6ea;
+		}
+	}
+
+	#{ $ns }__plan-info {
+		display:        flex;
+		flex:           1;
+		flex-direction: column;
+		gap:            2px;
+		min-width:      0;
+	}
+
+	#{ $ns }__plan-name {
+		font-size:   16px;
+		font-weight: 700;
+		line-height: 1.5;
+		color:       #1e293b;
+	}
+
+	#{ $ns }__plan-tag {
+		font-size:   13px;
+		line-height: 1.5;
+		color:       #5b6472;
+	}
+
+	#{ $ns }__plan-brands {
+		display:        flex;
+		flex-shrink:    0;
+		flex-direction: column;
+		align-items:    flex-end;
+		text-align:     right;
+
+		b {
+			font-size:   16px;
+			font-weight: 700;
+			line-height: 1.5;
+			color:       #1e293b;
+		}
+
+		span {
+			font-size:      12px;
+			font-weight:    600;
+			line-height:    1.5;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color:          #5b6472;
+		}
+	}
+
+	#{ $ns }__actions {
+		display:     flex;
+		flex-wrap:   wrap;
+		align-items: center;
+		gap:         16px;
+	}
+
+	#{ $ns }__later {
+		height:        48px;
+		padding:       8px 24px;
+		border:        1px solid #cfd4dc;
+		border-radius: 999px;
+		background:    #fff;
+		color:         #1f2a3c;
+		font-family:   inherit;
+		font-size:     14px;
+		font-weight:   600;
+		cursor:        pointer;
+
+		&:hover {
+			background: #f6f7f9;
+		}
+	}
+
+	#{ $ns }__all-plans {
+		display:         inline-flex;
+		align-items:     center;
+		height:          48px;
+		padding:         8px 24px;
+		border-radius:   999px;
+		background:      #edd488;
+		color:           #3a2f0b;
+		font-size:       14px;
+		font-weight:     700;
+		letter-spacing:  0.04em;
+		text-transform:  uppercase;
+		text-decoration: none;
+
+		&:hover,
+		&:focus {
+			background: #e8cb72;
+			color:      #3a2f0b;
+		}
+	}
+
+	@media (max-width: 599px) {
+
+		#{ $ns }__actions {
+			flex-direction: column-reverse;
+			align-items:    stretch;
+			gap:            8px;
+		}
+
+		#{ $ns }__later,
+		#{ $ns }__all-plans {
+			justify-content: center;
+			width:           100%;
+		}
+	}
+}

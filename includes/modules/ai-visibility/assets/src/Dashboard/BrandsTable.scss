@@ -85,6 +85,25 @@
 					background: transparent;
 				}
 
+				// Free plan: neutral colors instead of score colors.
+				&.rank-math-ai-visibility-brands-table__row--not-tracked {
+					td {
+						color: #3c434a;
+					}
+
+					.rank-math-ai-visibility-score-badge,
+					.rank-math-ai-visibility-rank-badge,
+					.rank-math-ai-visibility-sentiment-badge {
+						color: #3c434a !important;
+						border-color: #c3c4c7 !important;
+						background-color: transparent !important;
+
+						svg path {
+							fill: #3c434a !important;
+						}
+					}
+				}
+
 				// Disabled (inactive) brand — replace all colors with flat gray.
 				&.is-disabled {
 					// All plain text cells (mentions, citations, date).

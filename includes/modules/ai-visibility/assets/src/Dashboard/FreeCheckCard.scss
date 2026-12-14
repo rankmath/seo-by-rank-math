@@ -1,0 +1,81 @@
+/**
+ * FreeCheckCard — scoped under the app root to override WordPress' `.wrap h2` / `p` styles.
+ */
+
+@import '../scss/variables';
+
+.rank-math-ai-visibility .rank-math-ai-visibility-free-check {
+	display:        flex;
+	flex-direction: column;
+	align-items:    center;
+	margin-top:     24px;
+	padding:        48px 24px;
+	border:         1px solid #dcdcde;
+	background:     $color-surface;
+	font-size:      13px;
+	line-height:    1.5;
+	color:          #3c434a;
+	text-align:     center;
+
+	&__title {
+		margin:         0;
+		padding:        0;
+		font-size:      30px;
+		font-weight:    700;
+		line-height:    1.2;
+		letter-spacing: -0.01em;
+		color:          #1d2327;
+		text-wrap:      balance;
+	}
+
+	&__lead {
+		max-width:   640px;
+		margin:      16px 0 0;
+		font-size:   16px;
+		line-height: 1.5;
+		color:       #50575e;
+		text-wrap:   pretty;
+	}
+
+	&__cta.components-button {
+		height:        48px;
+		min-height:    48px;
+		margin-top:    24px;
+		padding:       0 24px;
+		border-radius: 4px;
+		font-size:     16px;
+		font-weight:   600;
+		line-height:   1;
+	}
+
+	&__hint {
+		margin:      8px 0 0;
+		font-size:   13px;
+		line-height: 1.5;
+		color:       #50575e;
+	}
+
+	&__foot {
+		width:       100%;
+		max-width:   700px;
+		margin:      48px 0 0;
+		padding-top: 24px;
+		border-top:  1px solid #dcdcde;
+		font-size:   13px;
+		line-height: 1.5;
+		color:       #50575e;
+		text-wrap:   pretty;
+	}
+
+	@media (max-width: 600px) {
+
+		&__title {
+			font-size: 24px;
+		}
+
+		&__cta.components-button {
+			justify-content: center;
+			width:           100%;
+		}
+	}
+}

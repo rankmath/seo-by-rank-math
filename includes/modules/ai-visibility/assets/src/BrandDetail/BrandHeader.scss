@@ -125,6 +125,12 @@
 		font-weight: 400;
 		border: 1px solid #e0e0e0;
 
+		&--not-tracked {
+			color:        #50575e;
+			border-color: #c3c4c7;
+			background:   #f6f7f7;
+		}
+
 		&--active {
 			color:        #2e7d32;
 			border-color: #a5d6a7;

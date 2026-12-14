@@ -5,7 +5,7 @@ Tags: seo, google search console, schema, redirection, xml sitemap
 Tested up to: 7.2
 Requires at least: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.284
+Stable tag: 1.0.285
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -36,12 +36,13 @@ Over 4 million WordPress websites trust Rank Math to grow their organic traffic 
 
  
 
-➜ AI Visibility score to monitor your brand’s visibility 
-➜ Track how ChatGPT and Gemini mention your brand 
-➜ Monitor your brand’s sentiment across AI responses 
-➜ See how you compare against your competitors in AI Search 
-➜ Access complete transcripts of AI responses 
-➜ Check your brand’s AI Visibility across different countries 
+➜ AI Visibility score to monitor your brand’s visibility
+➜ 1-time free analysis included
+➜ Track how ChatGPT and Gemini mention your brand
+➜ Monitor your brand’s sentiment across AI responses
+➜ See how you compare against your competitors in AI Search
+➜ Access complete transcripts of AI responses
+➜ Check your brand’s AI Visibility across different countries
 
  
 **<a href="https://rankmath.com/ai-visibility/?utm_source=LP&utm_campaign=WP" target="_blank">Learn more about AI Visibility ➜</a>**
@@ -441,10 +442,10 @@ Terms of service: https://developers.facebook.com/terms/
 
 == Changelog ==
 
-= 1.0.284 [Dec 8, 2026] =
-- Fixed anchor links in the [Table of Contents Block](https://rankmath.com/kb/table-of-contents-block/), which were not working because IDs were not being added to the headings.
-- Fixed Compatibility issue with [Polylang](https://rankmath.com/kb/polylang-compatibility/) where the canonical URL of secondary-language homepages and posts pages was incorrect.
-- Strengthened the security of the plugin. Thanks to [Patchstack](https://patchstack.com/) for revealing it responsibly.
+= 1.0.285 [Dec 14, 2026] =
+- Added [HUGE!] [AI Visibility](https://rankmath.com/kb/track-ai-visibility/) now includes one free analysis, so any connected Rank Math account can view the AI Visibility score of their brand, how AI tools describe it, and which competitors they mention alongside it.
+- Fixed [Schema Generator](https://rankmath.com/kb/schema-generator/) issue where adding or editing a Schema in the block editor did not activate the post Save button.
+- Fixed [Content AI History tab](https://rankmath.com/kb/content-ai-history/) that continued to display old entries after clearing the history, until the page was refreshed.
 
 
 Full changelog can be found here - **[Rank Math changelog](https://rankmath.com/changelog/?utm_source=Plugin&utm_medium=Changelog&utm_campaign=WP)**

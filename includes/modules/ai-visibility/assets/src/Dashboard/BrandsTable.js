@@ -42,6 +42,7 @@ import './BrandsTable.scss'
  * @param {Function} [props.onDisable]
  * @param {Function} [props.onPageChange]
  * @param {Function} [props.onPerPageChange]
+ * @param {boolean}  [props.isMuted=false]   Mute rows (free plan).
  * @return {JSX.Element} Rendered component.
  */
 const BrandsTable = ( {
@@ -53,6 +54,7 @@ const BrandsTable = ( {
 	onDisable = () => {},
 	onPageChange = () => {},
 	onPerPageChange = () => {},
+	isMuted = false,
 } ) => {
 	const ns = 'rank-math-ai-visibility-brands-table'
 
@@ -151,7 +153,12 @@ const BrandsTable = ( {
 				totalPages={ get( pagination, 'pages', 1 ) }
 				onPageChange={ onPageChange }
 				onRowsPerPageChange={ onPerPageChange }
-				getRowClass={ ( row ) => row?.status === 'inactive' ? 'is-disabled' : '' }
+				getRowClass={ ( row ) => {
+					if ( row?.status === 'inactive' ) {
+						return 'is-disabled'
+					}
+					return isMuted ? `${ ns }__row--not-tracked` : ''
+				} }
 			/>
 		</div>
 	)

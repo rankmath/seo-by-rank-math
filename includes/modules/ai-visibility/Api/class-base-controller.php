@@ -162,7 +162,14 @@ abstract class Base_Controller extends WP_REST_Controller {
 				/* translators: %d: HTTP status code returned by the backend. */
 				: sprintf( __( 'AI Visibility API returned an unexpected status: %d', 'seo-by-rank-math' ), $http_code );
 
-			return new WP_Error( $code, $message, [ 'status' => $http_code ] );
+			$data = [ 'status' => $http_code ];
+
+			// Lets the UI tell a free-plan refusal from any other 403.
+			if ( ! empty( $decoded['code'] ) && is_string( $decoded['code'] ) ) {
+				$data['backend_code'] = sanitize_key( $decoded['code'] );
+			}
+
+			return new WP_Error( $code, $message, $data );
 		}
 
 		if ( null === $decoded ) {

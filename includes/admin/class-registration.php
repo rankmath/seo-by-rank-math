@@ -10,6 +10,7 @@
 
 namespace RankMath\Admin;
 
+use RankMath\KB;
 use RankMath\Helper;
 use RankMath\Traits\Hooker;
 use RankMath\Admin\Admin_Helper;
@@ -120,16 +121,35 @@ class Registration {
 		if ( 'cancel' === $status ) {
 			// User canceled activation.
 			Helper::add_notification( __( 'Rank Math plugin could not be connected.', 'seo-by-rank-math' ), [ 'type' => 'error' ] );
-			return Security::remove_query_arg_raw( [ 'rankmath_connect', 'rankmath_auth' ] );
+			return Security::remove_query_arg_raw( [ 'rankmath_connect', 'rankmath_auth', 'analytics' ] );
 		}
 
 		if ( 'banned' === $status ) {
 			// User or site banned.
 			Helper::add_notification( __( 'Unable to connect Rank Math.', 'seo-by-rank-math' ), [ 'type' => 'error' ] );
-			return Security::remove_query_arg_raw( [ 'rankmath_connect', 'rankmath_auth' ] );
+			return Security::remove_query_arg_raw( [ 'rankmath_connect', 'rankmath_auth', 'analytics' ] );
+		}
+
+		if ( 'site_limit' === $status ) {
+			// The free account's websites are all in use (rankmath.com refused the connect).
+			$this->add_site_limit_notification();
+
+			// Stay in the Registration page and Setup Wizard; everything else goes to Dashboard > Help.
+			if ( in_array( Param::get( 'page' ), [ 'rank-math-registration', 'rank-math-wizard' ], true ) ) {
+				return Security::remove_query_arg_raw( [ 'rankmath_connect', 'rankmath_auth', 'rankmath_site_limit', 'rankmath_site_limit_site', 'rankmath_site_limit_used', 'rankmath_site_limit_account', 'nonce', 'analytics' ] );
+			}
+
+			return Security::add_query_arg_raw(
+				[
+					'page' => 'rank-math',
+					'view' => 'help',
+				],
+				is_network_admin() ? network_admin_url( 'admin.php' ) : admin_url( 'admin.php' )
+			);
 		}
 
 		if ( 'ok' === $status && $auth_data = $this->get_registration_params() ) { // phpcs:ignore
+			Helper::remove_notification( 'rank_math_site_limit' );
 			Admin_Helper::get_registration_data(
 				[
 					'username'  => $auth_data['username'],
@@ -155,6 +175,81 @@ class Registration {
 		}
 
 		return false;
+	}
+
+	/**
+	 * Add the notice shown when rankmath.com refuses the connect for the free site limit.
+	 *
+	 * Shows on the Rank Math Dashboard until dismissed, and goes away once the site connects.
+	 */
+	private function add_site_limit_notification() {
+		Helper::add_notification(
+			self::get_site_limit_message(
+				absint( Param::get( 'rankmath_site_limit', 1, FILTER_VALIDATE_INT ) ),
+				$this->get_site_limit_site(),
+				absint( Param::get( 'rankmath_site_limit_used', 0, FILTER_VALIDATE_INT ) ),
+				'existing' === Param::get( 'rankmath_site_limit_account' )
+			),
+			[
+				'id'      => 'rank_math_site_limit',
+				'type'    => 'warning',
+				'screen'  => 'toplevel_page_rank-math',
+				// `rank-math-notice` keeps it visible on Rank Math pages and moves it below the breadcrumbs.
+				'classes' => 'notice-alt rank-math-notice rank-math-site-limit-notice',
+			]
+		);
+	}
+
+	/**
+	 * Build the site limit notice.
+	 *
+	 * @param int    $limit    Websites the free plan includes.
+	 * @param string $site     Domain of the website using the free slot, or empty when several do.
+	 * @param int    $used     Number of connected websites when several use the free slots, or 0 when unknown.
+	 * @param bool   $existing Whether rankmath.com says the account registered before the limit started (for the UTM tags).
+	 *
+	 * @return string
+	 */
+	public static function get_site_limit_message( $limit, $site, $used = 0, $existing = false ) {
+		$limit   = max( 1, (int) $limit );
+		$used    = (int) $used;
+		$account = $existing ? 'Existing' : 'New';
+		/* translators: %d: number of websites a free plan can connect. */
+		$includes = sprintf( _n( '%d website', '%d websites', $limit, 'seo-by-rank-math' ), $limit );
+
+		if ( $site ) {
+			/* translators: 1: "1 website" or "N websites", 2: domain of the connected website. */
+			$connected = sprintf( __( 'Your free plan can connect %1$s, and %2$s is already connected.', 'seo-by-rank-math' ), $includes, $site );
+		} elseif ( $used > 1 ) {
+			/* translators: 1: "1 website" or "N websites", 2: number of connected websites. */
+			$connected = sprintf( __( 'Your free plan can connect %1$s, and your %2$d websites are already connected.', 'seo-by-rank-math' ), $includes, $used );
+		} else {
+			/* translators: %s: "1 website" or "N websites". */
+			$connected = sprintf( __( 'Your free plan can connect %s, and your existing websites are already connected.', 'seo-by-rank-math' ), $includes );
+		}
+
+		return sprintf(
+			'<h4><span class="dashicons dashicons-warning" aria-hidden="true"></span> %1$s</h4><p>%2$s %3$s</p><p>%4$s</p><p><a class="button button-primary is-green" href="%5$s" target="_blank" rel="noopener">%6$s</a> <a class="button" href="%7$s" target="_blank" rel="noopener">%8$s</a></p>',
+			esc_html__( "This website isn't connected to your free plan", 'seo-by-rank-math' ),
+			esc_html( $connected ),
+			esc_html__( "Analytics, Content AI, and keyword suggestions won't work on this website. Everything else in Rank Math SEO keeps working.", 'seo-by-rank-math' ),
+			esc_html__( 'Still want to connect this website?', 'seo-by-rank-math' ),
+			esc_url( KB::get( 'pro', $account . ' Free User Upgrade Notice after connection cancellation' ) ),
+			esc_html__( 'Upgrade', 'seo-by-rank-math' ),
+			esc_url( KB::get( 'my-websites', $account . ' Free User Manage Website Link after connection cancellation' ) ),
+			esc_html__( 'Manage connected websites', 'seo-by-rank-math' )
+		);
+	}
+
+	/**
+	 * Get the connected website's domain sent by rankmath.com, if it looks like one.
+	 *
+	 * @return string Empty when not sent or not a plausible domain.
+	 */
+	private function get_site_limit_site() {
+		$site = sanitize_text_field( Param::get( 'rankmath_site_limit_site', '' ) );
+
+		return strlen( $site ) <= 200 && preg_match( '#^[a-z0-9.-]+(:\d+)?(/[\w./-]*)?$#i', $site ) ? $site : '';
 	}
 
 	/**

@@ -36,6 +36,22 @@ const buildPath = ( path, params ) => {
 }
 
 /**
+ * GET /me — plan, capabilities and notice state.
+ *
+ * @return {Promise<Object>} Account data.
+ */
+export const getMe = () => request( buildPath( '/me' ) )
+
+/**
+ * POST /notices/{notice} — mark a banner as closed.
+ *
+ * @param {string} notice `ready` or `week`.
+ * @return {Promise<Object>} Updated notice state.
+ */
+export const dismissNotice = ( notice ) =>
+	request( buildPath( `/notices/${ notice }` ), { method: 'POST' } )
+
+/**
  * GET /overview — summary + per-brand rollup rows.
  *
  * @param {Object}  [params]         Optional params.

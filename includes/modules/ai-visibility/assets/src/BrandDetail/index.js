@@ -18,6 +18,7 @@ import { TableSkeleton } from '@rank-math/components'
 import { getBrand, getInsights, updateBrand } from '../shared/services/api/aiVisibilityApi'
 import useFetch from '../shared/hooks/useFetch'
 import { AddBrandModal } from '../shared/Modals'
+import { useAccountContext, isPlanLimitError } from '../shared/context/AccountContext'
 import {
 	navigateBackToDashboard,
 	getActiveBrandTab,
@@ -84,6 +85,16 @@ const BrandDetail = ( { brandId, onBack, locales = [], languages = [], defaultLa
 	const [ isSaving, setIsSaving ] = useState( false )
 	const [ saveError, setSaveError ] = useState( null )
 
+	const { isFree, can, openUpsell } = useAccountContext()
+
+	const openEdit = () => {
+		if ( ! can( 'edit_brand' ) ) {
+			openUpsell( 'edit_brand' )
+			return
+		}
+		setEditModalOpen( true )
+	}
+
 	const handleSaveBrand = async ( data ) => {
 		setIsSaving( true )
 		setSaveError( null )
@@ -92,6 +103,11 @@ const BrandDetail = ( { brandId, onBack, locales = [], languages = [], defaultLa
 			setBrandData( { brand: result?.brand ?? { ...brand, ...data } } )
 			setEditModalOpen( false )
 		} catch ( err ) {
+			if ( isFree && isPlanLimitError( err ) ) {
+				setEditModalOpen( false )
+				openUpsell( 'edit_brand' )
+				return
+			}
 			setSaveError( err?.message ?? __( 'Failed to save brand.', 'seo-by-rank-math' ) )
 		} finally {
 			setIsSaving( false )
@@ -137,7 +153,8 @@ const BrandDetail = ( { brandId, onBack, locales = [], languages = [], defaultLa
 			<div className={ `${ ns }__content` }>
 				<BrandHeader
 					brand={ brand }
-					onEdit={ () => setEditModalOpen( true ) }
+					onEdit={ openEdit }
+					isTracked={ ! isFree }
 				/>
 
 				<TabPanel

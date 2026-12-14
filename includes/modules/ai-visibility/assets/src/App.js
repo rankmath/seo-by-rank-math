@@ -5,28 +5,27 @@
  */
 
 /**
- * External dependencies
- */
-import { includes, toLower } from 'lodash'
-
-/**
  * WordPress dependencies
  */
-import { useState, useEffect, createElement } from '@wordpress/element'
+import { useState, useEffect, useCallback, useMemo, createElement } from '@wordpress/element'
 import { __ } from '@wordpress/i18n'
 import { Snackbar } from '@wordpress/components'
 
 /**
  * Internal dependencies
  */
-import { DashboardHeader, TabPanel } from '@rank-math/components'
+import { DashboardHeader, TabPanel, TableSkeleton } from '@rank-math/components'
 import Dashboard from './Dashboard'
 import Analyses from './Analyses'
 import Reports from './Reports'
 import { DEFAULT_TAB, getActiveTab, setTabInUrl } from './utils/urlState'
-import { UpgradeToUnlockModal, ActivateTrialModal } from './shared/Modals'
+import { UpgradeToUnlockModal, ActivateTrialModal, FreeUpsellModal } from './shared/Modals'
+import { getLimitForTrigger } from './shared/Modals/FreeUpsellModal'
 import GatedPreview from './Dashboard/GatedPreview'
 import Connect from './Connect'
+import useAccount from './shared/hooks/useAccount'
+import { AccountProvider } from './shared/context/AccountContext'
+import { trackEvent } from './utils/tracking'
 
 /**
  * Build the tabs array consumed by `@rank-math/components` TabPanel.
@@ -54,9 +53,23 @@ const getTabs = () => [
 	},
 ]
 
+// Frequency options from GET /me; an empty allowlist hides the field.
+const resolveIntervals = ( options, allowed ) => {
+	if ( ! Array.isArray( allowed ) ) {
+		return options
+	}
+
+	if ( allowed.length === 0 ) {
+		return []
+	}
+
+	return options.map( ( option ) => ( { ...option, disabled: ! allowed.includes( option.value ) } ) )
+}
+
 const App = ( { config = {} } ) => {
 	const [ activeTab, setActiveTab ] = useState( getActiveTab( DEFAULT_TAB ) )
 	const [ snackbar, setSnackbar ] = useState( null )
+	const [ upsellTrigger, setUpsellTrigger ] = useState( null )
 
 	const showSnackbar = ( message ) => setSnackbar( message )
 	const dismissSnackbar = () => setSnackbar( null )
@@ -76,15 +89,65 @@ const App = ( { config = {} } ) => {
 		setActiveTab( tabName )
 	}
 
-	const { isSiteConnected, isPro, plan, locales = [], languages = [], defaultLanguage = '', intervals = [], platforms = {}, maxPlatforms = 1 } = rankMath.aiVisibility
+	const {
+		isSiteConnected,
+		isPro,
+		locales = [],
+		languages = [],
+		defaultLanguage = '',
+		intervals: renderedIntervals = [],
+		platforms = {},
+		maxPlatforms: renderedMaxPlatforms = 1,
+	} = rankMath.aiVisibility
 
-	// Access gate — Free Content AI plan: PRO users get the trial flow,
-	// free plugin users get the upgrade modal.
-	const isFreePlan = includes( [ '', 'free' ], toLower( plan ) )
-	const isPlanGated = isSiteConnected && isFreePlan
+	// Plan rules come from GET /me, never from the plan name.
+	const { me, loading: accountLoading, isGated, notices, markNotice } = useAccount( { skip: ! isSiteConnected } )
+	const capabilities = me?.capabilities ?? null
+
+	// Blocked actions report the limit hit; banners report their own.
+	const openUpsell = useCallback( ( trigger ) => {
+		if ( ! trigger.endsWith( '_banner' ) ) {
+			trackEvent( 'free_limit_reached', { limit: getLimitForTrigger( trigger ), trigger } )
+		}
+		setUpsellTrigger( trigger )
+	}, [] )
+
+	const account = useMemo( () => ( {
+		plan: me?.plan ?? null,
+		capabilities,
+		freeCheck: capabilities?.free_check ?? null,
+		isFree: !! capabilities?.free_check,
+		notices,
+		// Allowed when /me is unavailable; the backend still enforces.
+		can: ( action ) => capabilities?.actions?.[ action ] !== false,
+		openUpsell,
+		markNotice,
+	} ), [ me, capabilities, notices, openUpsell, markNotice ] )
+
+	const intervals = resolveIntervals( renderedIntervals, capabilities?.analysis_frequency?.allowed )
+	const maxPlatforms = capabilities?.platforms?.max ?? renderedMaxPlatforms
+
+	// 403 from /me: the plan has no AI Visibility.
+	const isPlanGated = isSiteConnected && isGated
+
+	const renderTab = ( tab ) => {
+		if ( ! isSiteConnected ) {
+			return <Connect config={ config } />
+		}
+
+		if ( accountLoading ) {
+			return <TableSkeleton columns={ 3 } rows={ 4 } />
+		}
+
+		if ( isPlanGated ) {
+			return <GatedPreview />
+		}
+
+		return createElement( tab.view, { locales, languages, defaultLanguage, intervals, platforms, maxPlatforms, onBrandCreated: showSnackbar } )
+	}
 
 	return (
-		<>
+		<AccountProvider value={ account }>
 			<DashboardHeader page={ __( 'AI Visibility', 'seo-by-rank-math' ) } />
 			<div className="wrap rank-math-wrap rank-math-ai-visibility">
 
@@ -98,15 +161,20 @@ const App = ( { config = {} } ) => {
 				>
 					{ ( tab ) => (
 						<div className={ 'rank-math-ai-visibility__tab rank-math-ai-visibility__tab--' + tab.name }>
-							{ ! isSiteConnected && <Connect config={ config } /> }
-							{ isSiteConnected && (
-								isPlanGated ? <GatedPreview /> : createElement( tab.view, { locales, languages, defaultLanguage, intervals, platforms, maxPlatforms, onBrandCreated: showSnackbar } )
-							) }
+							{ renderTab( tab ) }
 						</div>
 					) }
 				</TabPanel>
 
 				{ isPlanGated && ( isPro ? <ActivateTrialModal /> : <UpgradeToUnlockModal /> ) }
+
+				{ upsellTrigger && (
+					<FreeUpsellModal
+						trigger={ upsellTrigger }
+						siteUrl={ account.freeCheck?.site_url }
+						onClose={ () => setUpsellTrigger( null ) }
+					/>
+				) }
 			</div>
 
 			{ snackbar && (
@@ -116,7 +184,7 @@ const App = ( { config = {} } ) => {
 					{ snackbar }
 				</Snackbar>
 			) }
-		</>
+		</AccountProvider>
 	)
 }
 
