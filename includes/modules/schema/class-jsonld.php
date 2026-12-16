@@ -337,6 +337,13 @@ class JsonLD {
 		$new_schemas = [];
 
 		foreach ( $schemas as $key => $schema ) {
+			// A custom schema saved as a JSON array of entities has no top-level @type.
+			// Pass it through untouched instead of reading a missing key.
+			if ( ! is_array( $schema ) || ! isset( $schema['@type'] ) ) {
+				$new_schemas[ $key ] = $schema;
+				continue;
+			}
+
 			$type = is_array( $schema['@type'] ) ? $schema['@type'][0] : $schema['@type'];
 			$type = strtolower( $type );
 			$type = in_array( $type, [ 'musicgroup', 'musicalbum' ], true )
