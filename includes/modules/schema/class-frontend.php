@@ -70,6 +70,10 @@ class Frontend {
 		$schemas = array_filter(
 			DB::get_schemas( $post->ID ),
 			function ( $schema ) {
+				if ( ! is_array( $schema ) || ! isset( $schema['@type'] ) ) {
+					return true;
+				}
+
 				return ! in_array( $schema['@type'], [ 'WooCommerceProduct', 'EDDProduct' ], true );
 			}
 		);
@@ -101,6 +105,12 @@ class Frontend {
 		$schema_types = [];
 		foreach ( $schemas as $id => $schema ) {
 			if ( ( ! Str::starts_with( 'schema-', $id ) && 'richSnippet' !== $id ) || ! $schema ) {
+				continue;
+			}
+
+			// A custom schema saved as a JSON array of entities has no top-level @type.
+			// Leave it in the output untouched instead of reading a missing key.
+			if ( ! is_array( $schema ) || ! isset( $schema['@type'] ) ) {
 				continue;
 			}
 
