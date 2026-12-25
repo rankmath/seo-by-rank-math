@@ -1,37 +1,71 @@
-=== Rank Math SEO – AI SEO Tools to Dominate SEO Rankings ===
+=== Rank Math SEO – Advanced Schema & AI SEO Tools to Dominate SEO Rankings ===
 Contributors: rankmath
 Plugin link: https://rankmath.com/?utm_source=LP&utm_campaign=WP
 Tags: seo, google search console, schema, redirection, xml sitemap
-Tested up to: 7.0
-Requires at least: 6.3
+Tested up to: 7.2
+Requires at least: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.272
+Stable tag: 1.0.285
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
-Grow your organic traffic and AI visibility with powerful SEO tools, Schema automation, actionable insights, and built-in AI SEO, all in one place.
+Grow your organic traffic and AI visibility with powerful SEO tools, XML sitemaps, Schema automation, and built-in AI SEO, all in one place.
 
 == Description ==
 
 ### Rank Math SEO – WordPress AI SEO Plugin to Rank Higher 📈 ###
 ★★★★★<br>
 
-**Rank Math SEO** helps you stay ahead of competitors with **AI-powered SEO tools** built for modern search engines, AI assistants, and evolving search experiences. 
+**Rank Math SEO** helps you stay ahead of competitors with **AI-powered SEO tools** built for today's search engines and AI assistants.
 
-The plugin brings **advanced AI SEO tools directly into WordPress** and assists you with optimizing content, generating Schema Markup, intelligent internal linking, keyword optimization, SEO analysis, and so much more. 
+The plugin brings **powerful AI SEO tools right into WordPress**. It helps you optimize content, include Schema Markup, add smart internal links, target the right keywords, run SEO checks, and more.
 
-Trusted by 4+ million WordPress websites, Rank Math is already helping website owners grow their organic traffic faster. **If you always feel you can do more on the SEO** front for your website but don't have the time, then **<a href="https://rankmath.com/wordpress/plugin/seo-suite/?utm_source=LP&utm_campaign=WP" target="_blank">Rank Math SEO</a> is what you're looking for.**
+Over 4 million WordPress websites trust Rank Math to grow their organic traffic faster. **If you know you could be doing more for your website's SEO** but don't have the time, **<a href="https://rankmath.com/wordpress/plugin/seo-suite/?utm_source=LP&utm_campaign=WP" target="_blank">Rank Math SEO</a> is exactly what you need**. 
 
-## <a href="https://demo.rankmath.com/wp-admin/admin.php?page=rank-math-wizard" target="_blank">Try The FREE Demo of Rank Math</a> ##
+## <a href="https://demo.rankmath.com/wp-admin/admin.php?page=rank-math-wizard" target="_blank">Try the FREE Demo of Rank Math</a> ##
 
 [youtube https://www.youtube.com/watch?v=NgeaqIy2OB0]
 
 <a href="https://rankmath.com/wordpress/plugin/seo-suite/?utm_source=LP&utm_campaign=WP#features" target="_blank">Features</a> | <a href="https://rankmath.com/wordpress/plugin/seo-suite/?utm_source=LP&utm_campaign=WP#reasons" target="_blank">Why Choose Rank Math?</a> | <a href="https://rankmath.com/wordpress/plugin/seo-suite/?utm_source=LP&utm_campaign=WP#comparison" target="_blank">Compare</a> | <a href="https://rankmath.com/wordpress/plugin/seo-suite/?utm_source=LP&utm_campaign=WP#screenshots" target="_blank">Screenshots</a> | <a href="https://rankmath.com/wordpress/plugin/seo-suite/?utm_source=LP&utm_campaign=WP#benefits" target="_blank">Benefits</a>
 
 
+ 
+### [NEW] AI Visibility: Monitor Your Brand Across AI Search ### 
+
+[youtube https://www.youtube.com/watch?v=gS5-DFQrSxs] 
+
+ 
+
+➜ AI Visibility score to monitor your brand’s visibility
+➜ 1-time free analysis included
+➜ Track how ChatGPT and Gemini mention your brand
+➜ Monitor your brand’s sentiment across AI responses
+➜ See how you compare against your competitors in AI Search
+➜ Access complete transcripts of AI responses
+➜ Check your brand’s AI Visibility across different countries
+
+ 
+**<a href="https://rankmath.com/ai-visibility/?utm_source=LP&utm_campaign=WP" target="_blank">Learn more about AI Visibility ➜</a>**
+
+### [NEW] AI Link Genius: Smart Internal Linking on Autopilot ###
+
+[youtube https://www.youtube.com/watch?v=hsQtwUN4fwo] 
+ 
+➜ View every internal and external link on your site from one dashboard 
+➜ Update hundreds of links at once instead of editing pages one by one 
+➜ Get smart link suggestions as you write, right inside the editor 
+➜ Monitor broken links, redirects, and overall link health 
+➜ Automatically link keyword variations to the right pages 
+➜ Get related post suggestions that keep readers on your site longer 
+➜ Find pages nobody links to and reconnect them to the rest of your site 
+➜ Export your link data for reports or audits 
+
+**<a href="https://rankmath.com/ai-link-genius/?utm_source=LP&utm_campaign=WP" target="_blank">Learn more about AI Link Genius ➜</a>**
+
+
 ### Exclusive Content AI. Write Highly Optimized SEO Content ###
 
-[youtube https://www.youtube.com/watch?v=tm_dhgbIWow]
+[youtube https://www.youtube.com/watch?v=w_BKdKcCnBs]
 
 Get Started with Content AI for FREE and enjoy: 
 ➜ 40+ AI Tools Built for SEO  
@@ -41,52 +75,51 @@ Get Started with Content AI for FREE and enjoy:
 ➜ Get Instant SEO Help with RankBot 
 ➜ Full Control via Role Manager
 
+**<a href="https://rankmath.com/content-ai/?utm_source=LP&utm_campaign=WP" target="_blank">Learn more about Content AI ➜</a>**
+
 ### Rank Math Includes Every SEO Tool You Need to Rank Higher ###
 
-Check out the features exclusive to Rank Math and understand why it is the **right choice for your SEO needs**.
+See the features only Rank Math offers, and find out why it's the **right SEO plugin for you**. 
 
-* **Setup Wizard (Easy to follow)**
-Rank Math practically configures itself with a [step-by-step installation and configuration wizard](https://rankmath.com/kb/how-to-setup/?utm_source=LP&utm_campaign=WP) that sets up SEO for your WordPress site perfectly.
-* **Google Schema Markup Integrated**
-With support for [16+ types of Schema Markups,](https://rankmath.com/kb/rich-snippets/?utm_source=LP&utm_campaign=WP#schema-types-offers-by-rank-math) you'll be able to optimize your posts for rich snippets in just a few clicks.
-* **Optimize Unlimited Keywords**
-Unlike other plugins, Rank Math lets you optimize your posts for **unlimited focus keywords** per post. 5 by default. Increase by adding this [filter](https://rankmath.com/kb/filters-hooks-api-developer/?utm_source=LP&utm_campaign=WP#unlimited-keywords).
-* **Content AI: Your Personal AI SEO Assistant**
-Rank Math includes built-in AI for creating SEO-friendly content. Our [Content AI](https://rankmath.com/kb/how-to-use-content-ai/?utm_source=LP&utm_campaign=WP) ensures that the content you write is great not only for your visitors but for search engines as well.
-* **Google Search Console Integration**
-Rank Math integrates with Google Search Console and displays important website insights directly inside WordPress.
-* **Google Analytics Integration**
-Rank Math offers a one-click solution to install Google Analytics script without pasting anything manually anywhere.
-* **LSI Keyword Tool Integrated**
-Rank Math's integrated LSI keyword tool gives you multiple keyword variations of your focus keyword, which helps you attract more traffic to your posts.
-*   **XML Sitemap** The Rank Math plugin comes with a fast-loading Sitemap feature that works with different post types, including custom ones, and provides deep control.   
-*   **Deep Content Analysis Tests** On-page SEO is no longer a mystery with Rank Math's deep content analysis and precise recommendations. 
-*   **30 Detailed SEO Tests** Rank Math is designed to ultimately supercharge your website's SEO with its 30 detailed SEO tests on your website with a single click. A free account is needed. 
-*   **Module Based System** Rank Math is designed to give you all the control with its module-based system, which you can customize according to your needs. 
-*   **SEO Optimized Breadcrumbs** Rank Math can display SEO-optimized Breadcrumbs on all websites, even if the theme doesn't support [Schema.org](http://schema.org/) coding. 
-*   **Smart Redirection Manager** Rank Math's built-in smart redirection manager will help you create, manage, delete, enable, or disable redirects at scale. 
-*   **404 Monitor** Rank Math has a built-in 404 error monitor that helps you find and resolve 404 errors for a better user experience. 
-*   **Internal Linking Suggestions** Rank Math intelligently suggests other posts from your website for internal linking from your current posts, improving the chances of ranking higher in the SERPs.  
-*   **Role Manager** Even if you have multiple employees managing your website, you can precisely control what each of them has access to in Rank Math with its role manager.  
-*   **Multisite Ready** Whether you run a single WordPress website or an entire network of sites – we are ready for you. Rank Math fully supports the WordPress Multiuser project (WPMU).
+✔ Intuitive [Setup Wizard](https://rankmath.com/kb/how-to-setup/?utm_source=LP&utm_campaign=WP) that configures Rank Math automatically for your site 
+✔ [16+ Schema types](https://rankmath.com/kb/rich-snippets/?utm_source=LP&utm_campaign=WP#schema-types-offers-by-rank-math) to add rich results in a few clicks 
+✔ Optimize post for unlimited focus keywords (5 by default, unlimited [with this filter](https://rankmath.com/kb/filters-hooks-api-developer/?utm_source=LP&utm_campaign=WP#unlimited-keywords)) 
+✔ [Content AI](https://rankmath.com/kb/how-to-use-content-ai/?utm_source=LP&utm_campaign=WP) to help you write SEO-friendly content 
+✔ Google Search Console integration 
+✔ Google Analytics Integration 
+✔ LSI keyword suggestions to attract more traffic 
+✔ XML Sitemap with custom post type support 
+✔ Detailed content analysis with actionable SEO recommendations 
+✔ 30+ SEO tests with 1-click 
+✔ Module based system, enable only what you need 
+✔ SEO optimized breadcrumbs with theme support 
+✔ Smart Redirection manager to create redirects at scale 
+✔ Built-in 404 monitor to catch and fix broken links 
+✔ Internal link suggestions 
+✔ Role Manager to control what each team member can access 
+✔ Automatic ALT Text and Title tags for every image 
+✔ WordPress Multisite support 
+
 
 ### Why is Rank Math such a game-changer? ###
 
-*   **Auto Configuration** — All you have to do is set a few options, and Rank Math will configure itself ideally for your website.
-*   **Super Fast SEO Plugin** — Even after packing so many features, Rank Math has a negligible load on your server, thus making it one of the fastest SEO plugins for WordPress.
-*   [**Elementor SEO**](https://rankmath.com/blog/elementor-seo/?utm_source=LP&utm_campaign=WP) – Deep integration with Elementor lets you configure SEO directly inside the visual editor without switching tabs.
-*   [**Divi SEO**](https://rankmath.com/blog/divi-seo/?utm_source=LP&utm_campaign=WP) – Seamless integration with Divi allows you to optimize SEO in real-time directly from the page builder.
-*   **Page Builder SEO** – Rank Math’s content analysis works perfectly with popular page builders and themes like Oxygen Builder, WPBakery, Avada, Astra, Kadence, Themify, Beaver Builder, Page Builder Framework, Schema theme, Flothemes, OceanWP, etc.
-*   **Image SEO** – Automatically add ALT & Title tags on the fly, to optimize images, showing inside the content, and that too for FREE.
-*   [**WooCommerce SEO**](https://rankmath.com/blog/woocommerce-seo/?utm_source=LP&utm_campaign=WP) – Optimizing your store products is easier with Rank Math. SEO Meta tags and Schema are automatically added but can be customized with total control. Rank Math has the most advanced SEO for WooCommerce.
-*   **Local Business SEO** – Rank Math is designed to be used by global and local websites alike. With its local SEO features, local sites can stand out in search engine results like Google's and attract more traffic.
-*   **Google AMP SEO** – Rank Math uses your SEO data automatically to optimize your Accelerated Mobile Pages for search engines. 
-*   **bbPress & BuddyPress SEO** – User-generated content in bbPress/BuddyPress is optimized correctly, and Rank Math handles all the necessary SEO aspects. Q&A Schema is added to bbPress topics along with other essential meta tags.
-*   **Translation Plugins Support** — Rank Math works flawlessly with the top translation plugins like WPML, TranslatePress, Weglot, Polylang (not entirely compatible yet), etc., making it a perfect companion.
-*   **1-Click Import From Yoast** — With a single click, Rank Math can import all your settings from Yoast SEO & Yoast SEO Premium to itself without any drop in rankings.
-*   **1-Click Import From AIO SEO** — Rank Math can also import all your settings from AIO SEO & All in One SEO Pack Pro in a single click without losing rankings.
-*   **1-Click Import From All in One Schema, SEOPress, and Redirection** —Rank Math allows seamless migration of settings from plugins like All In One Schema Rich Snippets, SEOPress (including Pro), and Redirection with just a single click, ensuring no loss of rankings or data during the transfer.
 
+✔ Fastest SEO plugin with barely any impact  on site speed 
+✔ [WooCommerce SEO](https://rankmath.com/blog/woocommerce-seo/?utm_source=LP&utm_campaign=WP) with automatic Schema and meta tags 
+✔ [Elementor SEO](https://rankmath.com/blog/elementor-seo/?utm_source=LP&utm_campaign=WP) with native integration 
+✔ [Divi SEO](https://rankmath.com/blog/divi-seo/?utm_source=LP&utm_campaign=WP) with native integration 
+✔ [Local SEO](https://rankmath.com/blog/local-seo/?utm_source=LP&utm_campaign=WP) tools to help nearby customers find your business 
+✔ Google AMP SEO with SEO data added automatically to AMP pages 
+✔ bbPress & BuddyPress SEO support with Q&A Schema 
+✔ 1-Click Import from Yoast 
+✔ 1-Click Import from AIO SEO 
+✔ 1-Click Import from SEOPress 
+✔ 1-Click Import from All In One Schema 
+✔ 1-Click Import from Redirection plugin 
+✔ Translation plugins support including WPML, Weglot, TranslatePress and Polylang 
+✔ Theme support including Astra, Kadence, Flothemes, OceanWP, Themify, Schema Theme and more 
+✔ Page builder support including Oxygen, WPBakery, Avada, Beaver Builder, Page Builder Framework and more 
+ 
 ### Who Can Benefit From Rank Math? ###
 
 #### Rank Math Plugin is perfect for: ####
@@ -103,6 +136,27 @@ Rank Math's integrated LSI keyword tool gives you multiple keyword variations of
 ✔ Directories
 ✔ Vloggers (Video Bloggers)
 ✔ Or any WordPress Website
+
+### Which Schema Types Does Rank Math Support? ###
+✔ Article Schema
+✔ Book Schema
+✔ Course Schema
+✔ Event Schema
+✔ FAQ Schema
+✔ How To Schema
+✔ Job Posting Schema
+✔ Music Schema
+✔ Person Schema
+✔ Organization Schema
+✔ Local Business Schema
+✔ Product Schema
+✔ Profile Page Schema
+✔ Recipe Schema
+✔ Restaurant Schema
+✔ Service Schema
+✔ Video Schema
+✔ Breadcrumb Schema
+✔ And much more...
 
 ### Take a sneak peek into Rank Math’s features ###
 
@@ -125,12 +179,12 @@ Rank Math's integrated LSI keyword tool gives you multiple keyword variations of
 and many more
 
 
-## Check RANK MATH PRO WHICH MAKES SEO EASIER & FASTER  ##
+## Check Rank Math PRO Which Makes SEO Easier & Faster ##
 [youtube https://www.youtube.com/watch?v=fq8Dnl09W5g]
 
 ## <a href="https://rankmath.com/free-vs-pro/?utm_source=LP&utm_campaign=WP" target="_blank">Rank Math FREE VS PRO COMPARISON</a> ##
 
-## UNIQUE FEATURES OF Rank Math PRO ##
+## Unique Features of Rank Math PRO ##
 
 **AI Link Genius** 
 ✔ AI-Powered Internal Link Suggestions 
@@ -184,7 +238,7 @@ and many more
 **<a href="https://rankmath.com/pricing/?utm_source=LP&utm_campaign=WP" target="_blank">CHECK ALL THE PREMIUM FEATURES AND PRICING HERE</a>**
 
 
-## CONNECT WITH THE TEAM AND SEO EXPERTS ##
+## Connect with the Team and SEO Experts ##
 
 **<a href="https://www.facebook.com/groups/rankmathseopluginwordpress/?utm_campaign=Rank+Math" target="_blank">JOIN FACEBOOK GROUP COMMUNITY</a>**: The purpose of this Facebook group is to have a collective place where the community can help each other, and we can get some feedback to improve Rank Math as well. Joining the group is also a great way to connect with like-minded people and share your SEO experience.
 
@@ -218,7 +272,7 @@ Rank Math® SEO is a registered trademark. Please use the following format when 
 3. You’re done! 
 
 = Getting Started: =
-**<a href="https://rankmath.com/kb/how-to-setup/?utm_source=LP&utm_campaign=WP" target="_blank">1. How to Setup Rank Math:</a>** Once you install Rank Math for the first time, you will be greeted with the Setup Wizard, which is discussed in detail here.
+**<a href="https://rankmath.com/kb/how-to-setup/?utm_source=LP&utm_campaign=WP" target="_blank">1. How to Set up Rank Math:</a>** Once you install Rank Math for the first time, you will be greeted with the Setup Wizard, which is discussed in detail here.
 
 **<a href="https://rankmath.com/kb/wordpress/seo-suite/?utm_source=LP&utm_campaign=WP" target="_blank">2. User Documentation:</a>** Although Rank Math is already easy to set up, we've put together tutorials, guides, and some knowledge bases to help you set up and get started with Rank Math.
 
@@ -234,28 +288,28 @@ Rank Math® SEO is a registered trademark. Please use the following format when 
 == Frequently Asked Questions ==
 
 = Can I transfer my SEO & Redirection settings from another plugin to Rank Math? =
-Absolutely. Rank Math has a built-in feature to import SEO settings from popular SEO plugins like Yoast SEO, Yoast SEO Premium, AIO SEO Pack, All In One Schema Rich Snippets, and Redirection. Once you install Rank Math and run the setup wizard, you'll see a dedicated step where you'll get to import all your SEO settings to Rank Math.
+Yes. Rank Math has a built-in feature to import SEO settings from popular SEO plugins like Yoast SEO, Yoast SEO Premium, AIO SEO Pack, SEOPress, All In One Schema Rich Snippets, and Redirection. Once you install Rank Math and run the setup wizard, you'll see a dedicated step where you'll get to import all your SEO settings to Rank Math.
 
 = What themes does Rank Math support? =
-Rank Math has been tested with many WordPress themes and supports all major WordPress themes. Since we follow WordPress plugin development guidelines, you can rest assured that Rank Math will work perfectly, no matter your theme. If you've installed Rank Math and are facing issues, it might not be because of theme incompatibility. Please contact the support team by opening a support ticket in our support forum, and we will fix it for you.
+Rank Math has been tested with many WordPress themes and supports all major WordPress themes. Rank Math follows WordPress plugin guidelines, so it works perfectly with any theme. If you've installed Rank Math and are facing issues, it might not be because of theme incompatibility. Please contact the support team by opening a support ticket in our support forum, and we will fix it for you.
 
 = What plugins is Rank Math compatible with? =
-Rank Math has been designed using WordPress' strict plugin development guidelines and, therefore, is compatible with most plugins. However, you might get unexpected results if you use another SEO plugin that performs any of the functions that Rank Math does. We recommend that you disable or delete other SEO plugins for best results.
+Rank Math has been designed using WordPress' strict plugin development guidelines and is compatible with most plugins. Using another SEO plugin alongside Rank Math can cause conflicts if they perform similar functions. For best results, disable or delete any other SEO plugins. 
 
-= Will my website slow down if I Install Rank Math? =
-No. Rank Math's code has been created and optimized for maximum performance. That is why using Rank Math on your website will not slow down your website. On the contrary, your website will perform better than ever with Rank Math, as it does the job of multiple plugins. Once you remove the unnecessary plugins from your website, your website's performance is sure to get better.
+= Will my website slow down if I install Rank Math? =
+No. Rank Math's code has been created and optimized for maximum performance. That is why using Rank Math on your website will not slow down your website. On the contrary, your website will perform better than ever, as Rank Math does the job of multiple plugins in one. For best results, disable or delete any other SEO plugins.
 
 = Is creating a Rank Math account needed to use the plugin? =
-Not at all. Creating a FREE Rank Math account is needed only to utilize our API, which allows you get automatic keyword suggestions from Google and run SEO Site Analysis inside WordPress. <a href="https://rankmath.com/kb/free-account-benefits/?utm_source=LP&utm_campaign=WP" target="_blank">You can read more about that here.</a>
+Not at all. Creating a FREE Rank Math account is needed only to utilize our API, which allows you to get automatic keyword suggestions from Google and run SEO Site Analysis inside WordPress. <a href="https://rankmath.com/kb/free-account-benefits/?utm_source=LP&utm_campaign=WP" target="_blank">You can read more about that here.</a>
 
 = Will you set up Rank Math on my website? =
 Rank Math is pretty easy to set up on your website. Apart from detailed instructions on installing Rank Math on our website, we've built a user-friendly setup wizard that will help you set up and configure Rank Math ideally for your website. If you face any issues even after using the setup wizard, please get in touch with the support team by sending an email to support@rankmath.com
 
 = Do I have to remove other SEO plugins if I install Rank Math? =
-That is recommended. Rank Math is designed to be an all-in-one SEO plugin that handles everything SEO-related. If you use other SEO plugins with Rank Math on your website, not only will the performance of your website be negatively affected, but both plugins working together can produce unexpected SEO results.
+It is recommended to remove other SEO plugins. Rank Math is designed to be an all-rounder SEO plugin that handles everything SEO-related. Using other SEO plugins alongside Rank Math can hurt your website's performance and cause conflicting SEO results. 
 
 = I already use an SEO plugin. Can I use Rank Math on top of that plugin? =
-You can, but we do not recommend it. Rank Math has all the functionalities you need in an SEO plugin. You can do that if you still prefer using another plugin for a specific feature. However, we recommend that you turn off that functionality of Rank Math to avoid potential conflicts/issues.
+We do not recommend it. Rank Math has all the functionalities you need in an SEO plugin. You can do that if you still prefer using another plugin for a specific feature. However, we recommend that you turn off that functionality in Rank Math to avoid potential conflicts or issues. 
 
 = Will I lose my rankings if I switch to Rank Math? =
 No, you won't. When you install Rank Math, it will seamlessly import your settings from your current SEO plugin. Once the process is complete, the search engines won't notice a change on your website.
@@ -264,10 +318,10 @@ If you set up Rank Math from scratch, your search engine rankings will depend on
 
 = Where do I report security bugs found in this plugin? =
 
-Please report security bugs found in the source code of the Rank Math SEO plugin through the Patchstack Vulnerability Disclosure  Program. The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+Please report security bugs found in the source code of the Rank Math SEO plugin through the [Patchstack Vulnerability Disclosure  Program](https://patchstack.com/database/vdp/9e5fb4c0-23d7-4a55-9a5c-256a4c6daf1e). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 = Can I use Rank Math on a WordPress.com website? =
-Yes, as the plugin is provided through WordPress.org, it is available on WordPress.com as well. However, you might be required to opt for the business plan on WordPress.com.
+Yes, as the plugin is provided through WordPress.org, it is available on WordPress.com. However, you might be required to opt for the business plan on WordPress.com.
 
 = I have further questions; how do I contact you? =
 Please drop us an email at support@rankmath.com, and we will be more than happy to assist you.
@@ -324,6 +378,19 @@ Service provider: Rank Math (ONE.COM INDIA PRIVATE LIMITED)
 Privacy policy: https://rankmath.com/privacy-policy/
 Terms of service: https://rankmath.com/terms-of-service/
 
+= Rank Math AI Visibility (ai-visibility.rankmath.com) =
+
+Used to track how your brand appears in responses from AI platforms. Only active when the AI Visibility module is enabled and you have a connected Rank Math account.
+
+* **Authentication:** Every request includes your Rank Math username, API key, and site URL to verify your account.
+* **Brand tracking setup:** Sends your brand's name, website URL, description, language, and country, along with the AI platforms you selected and the analysis frequency you chose. This is used to set up and run AI visibility analyses for your brand.
+* **Trial activation:** Sends your Rank Math username and API key to `rankmath.com/site-checkout-cai` to activate your AI Visibility trial.
+* **Upgrade checkout:** When you choose to upgrade from within the plugin, your Rank Math username and API key are sent to rankmath.com/site-checkout-cai to get a one-time checkout token.
+
+Service provider: Rank Math (ONE.COM INDIA PRIVATE LIMITED)
+Privacy policy: https://rankmath.com/privacy-policy/
+Terms of service: https://rankmath.com/terms-of-service/
+
 = Google APIs (googleapis.com, google.com) =
 
 Used by the Analytics module to retrieve website performance data. Only active when you have connected Google Analytics via the Rank Math Analytics module.
@@ -375,18 +442,10 @@ Terms of service: https://developers.facebook.com/terms/
 
 == Changelog ==
 
-= 1.0.273 [June 12, 2026] =
-- Fixed Action Scheduler fatal error that occurred at WP shutdown when WooCommerce was active. Rank Math now defers to WooCommerce's bundled Action Scheduler instead of loading its own copy eagerly, preventing the "mysqli_get_server_info() must be of type mysqli, null given" fatal on sites with stale failed actions in the queue.
-
-= 1.0.272 [June 10, 2026] =
-- Added `rank-math/get-link-report` [MCP Tool](https://rankmath.com/kb/mcp-tools/) to let AI assistants retrieve site-wide link statistics, including internal, external, and broken link counts.
-- Added `rank-math/get-post-seo-meta` [MCP Tool](https://rankmath.com/kb/mcp-tools/) to let AI assistants retrieve a post's SEO title, description, focus keyword, robots meta settings, and SEO score.
-- Added `rank-math/get-post-links` [MCP Tool](https://rankmath.com/kb/mcp-tools/) to let AI assistants retrieve all internal and external links stored for a post.
-- Added `rank-math/get-post-schema` [MCP Tool](https://rankmath.com/kb/mcp-tools/) to let AI assistants retrieve all Schema markup attached to a post.
-- Fixed [Table of Contents Block](https://rankmath.com/kb/table-of-contents-block/) translation that was not working in the latest version.
-- Fixed [Content AI](https://rankmath.com/kb/content-ai-credits-migration/) dashboard that was incorrectly showing the 750 monthly credits notice for users without a Content AI plan.
-- Fixed [llms.txt](https://rankmath.com/kb/llms-txt/) output that was not including content rendered by shortcodes.
-- Fixed Block Editor crashing in WordPress 7.0 due to a deprecated `isAutosavingPost` selector.
+= 1.0.285 [Dec 14, 2026] =
+- Added [HUGE!] [AI Visibility](https://rankmath.com/kb/track-ai-visibility/) now includes one free analysis, so any connected Rank Math account can view the AI Visibility score of their brand, how AI tools describe it, and which competitors they mention alongside it.
+- Fixed [Schema Generator](https://rankmath.com/kb/schema-generator/) issue where adding or editing a Schema in the block editor did not activate the post Save button.
+- Fixed [Content AI History tab](https://rankmath.com/kb/content-ai-history/) that continued to display old entries after clearing the history, until the page was refreshed.
 
 
 Full changelog can be found here - **[Rank Math changelog](https://rankmath.com/changelog/?utm_source=Plugin&utm_medium=Changelog&utm_campaign=WP)**

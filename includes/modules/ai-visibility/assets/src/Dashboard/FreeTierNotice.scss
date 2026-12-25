@@ -1,0 +1,87 @@
+/**
+ * FreeTierNotice — scoped under the app root to override WordPress' `.wrap h3` / `p` styles.
+ */
+
+@import '../scss/variables';
+
+.rank-math-ai-visibility .rank-math-ai-visibility-free-notice {
+	display:     flex;
+	align-items: center;
+	gap:         16px;
+	margin:      0;
+	padding:     24px;
+	border:      1px solid #dcdcde;
+	border-left: 4px solid #2271b1;
+	background:  $color-surface;
+	font-size:   13px;
+	line-height: 1.5;
+	color:       #3c434a;
+
+	.rank-math-ai-visibility-free-notice__icon {
+		flex-shrink: 0;
+		fill:        #2271b1;
+	}
+
+	.rank-math-ai-visibility-free-notice__text {
+		display:        flex;
+		flex:           1;
+		flex-direction: column;
+		gap:            4px;
+		min-width:      0;
+	}
+
+	.rank-math-ai-visibility-free-notice__title {
+		margin:      0;
+		padding:     0;
+		font-size:   14px;
+		font-weight: 600;
+		line-height: 1.5;
+		color:       #1d2327;
+	}
+
+	.rank-math-ai-visibility-free-notice__body {
+		margin:        0;
+		font-size:     13px;
+		line-height:   1.5;
+		color:         #3c434a;
+		overflow-wrap: anywhere;
+	}
+
+	.rank-math-ai-visibility-free-notice__actions {
+		display:     flex;
+		flex-shrink: 0;
+		align-items: center;
+		gap:         8px;
+	}
+
+	.rank-math-ai-visibility-free-notice__cta.components-button {
+		height:        40px;
+		padding:       0 16px;
+		border-radius: 3px;
+		font-size:     13px;
+		line-height:   1;
+	}
+
+	.rank-math-ai-visibility-free-notice__close.components-button {
+		justify-content: center;
+		width:           40px;
+		min-width:       40px;
+		height:          40px;
+		padding:         0;
+		border-radius:   4px;
+		color:           #50575e;
+
+		svg {
+			fill: currentColor;
+		}
+
+		&:hover {
+			background: #eef0f3;
+			color:      #1d2327;
+		}
+	}
+
+	@media (max-width: 600px) {
+		flex-wrap: wrap;
+	}
+}

@@ -136,6 +136,12 @@ class Analytics extends Base {
 			return;
 		}
 
+		// Replace a stored notice created before it required the analytics capability.
+		$notice = rank_math()->notification->get_notification_by_id( 'reconnect' );
+		if ( $notice && 'rank_math_analytics' !== $notice->args( 'capability' ) ) {
+			Helper::remove_notification( 'reconnect' );
+		}
+
 		// Show admin notification.
 		Helper::add_notification(
 			sprintf(
@@ -144,9 +150,10 @@ class Analytics extends Base {
 				esc_url( Authentication::get_auth_url() )
 			),
 			[
-				'type'    => 'error',
-				'classes' => 'rank-math-error rank-math-notice',
-				'id'      => 'reconnect',
+				'type'       => 'error',
+				'classes'    => 'rank-math-error rank-math-notice',
+				'id'         => 'reconnect',
+				'capability' => 'rank_math_analytics',
 			]
 		);
 	}

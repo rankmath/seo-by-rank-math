@@ -31,18 +31,23 @@ class KB {
 		'free-account'                    => 'https://rankmath.com/my-account/',
 		'support'                         => 'https://rankmath.com/support/',
 		'pro'                             => 'https://rankmath.com/pricing/',
+		'my-websites'                     => 'https://rankmath.com/my-account/websites/',
+		'ai-pricing'                      => 'https://rankmath.com/ai/pricing/',
 		'site-checkout'                   => 'https://rankmath.com/site-checkout/',
 		'changelog'                       => 'https://rankmath.com/changelog/',
 		'changelog-free'                  => 'https://rankmath.com/changelog/free/',
 		'help-affiliate'                  => 'https://rankmath.com/affiliates/',
+		'seo-care'                        => 'https://rankmath.com/services/',
 		'content-ai'                      => 'https://rankmath.com/content-ai/',
-		'content-ai-pricing-tables'       => 'https://rankmath.com/content-ai/?#pricing-tables',
+		'content-ai-pricing-tables'       => 'https://rankmath.com/ai/pricing/',
 		'content-ai-restore-credits'      => 'https://rankmath.com/kb/how-to-restore-missing-content-ai-credits/',
 		'free-vs-pro'                     => 'https://rankmath.com/free-vs-pro/',
 		'google-updates'                  => 'https://rankmath.com/google-updates/',
 		'usage-policy'                    => 'https://rankmath.com/usage-tracking/',
 		'logo'                            => 'https://rankmath.com/wordpress/plugin/seo-suite/',
 		'offer'                           => 'https://rankmath.com/offer/',
+		'terms-and-conditions'            => 'https://rankmath.com/terms-and-conditions/',
+		'privacy-policy'                  => 'https://rankmath.com/privacy-policy/',
 
 		// Knowledgebase.
 		'knowledgebase'                   => 'https://rankmath.com/kb/',
@@ -89,7 +94,7 @@ class KB {
 		'seo-email-reporting'             => 'https://rankmath.com/kb/seo-email-reporting/',
 		'email-reports-logo'              => 'https://rankmath.com/kb/seo-email-reporting/#report-logo',
 		'kb-seo-suite'                    => 'https://rankmath.com/kb/wordpress/seo-suite/',
-		'kb-search'                       => 'https://rankmath.com/kb/wordpress/seo-suite/?ht-kb-search=1',
+		'kb-search'                       => 'https://rankmath.com/kb/?ht-kb-search=1',
 		'help-analytics'                  => 'https://rankmath.com/kb/analytics/',
 		'monitor-seo-performance'         => 'https://rankmath.com/kb/client-management/#num-3-1-monitor-seo-performance-business',
 		'top-5-winning-and-losing'        => 'https://rankmath.com/kb/analytics/?#top-5-winning-and-losing-posts-pro',
@@ -135,6 +140,7 @@ class KB {
 		'yandex-verification-kb'          => 'https://rankmath.com/kb/verifying-your-domain-with-yandex/',
 		'norton-verification-kb'          => 'https://rankmath.com/kb/verify-site-with-norton-safe-web/',
 		'pinterest-verification-kb'       => 'https://rankmath.com/kb/pinterest-site-verification/',
+		'mcp-tools-kb'                    => 'https://rankmath.com/kb/mcp-tools/',
 
 		// SEO Analysis.
 		'analysis-site-tagline'           => 'https://rankmath.com/kb/seo-analysis/?#site-tagline-test',
@@ -145,6 +151,17 @@ class KB {
 		'analysis-search-console'         => 'https://rankmath.com/kb/seo-analysis/?#search-console-test',
 		'analysis-sitemaps'               => 'https://rankmath.com/kb/seo-analysis/?#sitemaps-test',
 		'analysis-auto-update'            => 'https://rankmath.com/kb/seo-analysis/?#priority',
+		'llms'                            => 'https://rankmath.com/kb/llms-txt/',
+
+		// Link Genius.
+		'link-genius'                     => 'https://rankmath.com/kb/wordpress/ai-link-genius/',
+
+		// AI Visibility.
+		'ai-visibility'                   => 'https://rankmath.com/kb/track-ai-visibility/',
+		'ai-visibility-connect'           => 'https://rankmath.com/kb/how-to-connect-or-disconnect-rank-math/',
+
+		// AI Assistant.
+		'assistant-site-access'           => 'https://rankmath.com/kb/assistant-site-access/',
 
 		// Social Media.
 		'yt-link'                         => 'http://youtube.com/rankmath',

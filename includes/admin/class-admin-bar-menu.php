@@ -17,6 +17,7 @@ use RankMath\Traits\Hooker;
 use RankMath\Helpers\Arr;
 use RankMath\Helpers\Url;
 use RankMath\Helpers\Param;
+use RankMath\Rest\Rest_Helper;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -66,6 +67,10 @@ class Admin_Bar_Menu {
 			return 0;
 		}
 
+		if ( ! in_array( $object_type, [ 'post', 'term', 'user' ], true ) || ! Rest_Helper::can_edit_object( $object_type, $object_id ) ) {
+			return 0;
+		}
+
 		if ( 'pillar_content' === $what ) {
 			$current = $this->get_meta( $object_type, $object_id, 'rank_math_pillar_content' );
 			$updated = 'on' === $current ? 'off' : 'on';
@@ -74,6 +79,10 @@ class Admin_Bar_Menu {
 		}
 
 		if ( 'noindex' === $what || 'nofollow' === $what ) {
+			if ( ! Rest_Helper::can_edit_meta_key( 'rank_math_robots' ) ) {
+				return 0;
+			}
+
 			$robots = (array) $this->get_meta( $object_type, $object_id, 'rank_math_robots' );
 			$robots = array_filter( $robots );
 
@@ -340,7 +349,7 @@ class Admin_Bar_Menu {
 			);
 		}
 
-		if ( Paper::get() ) {
+		if ( Paper::get() && Rest_Helper::can_edit_meta_key( 'rank_math_robots' ) ) {
 			$robots        = Paper::get()->get_robots();
 			$noindex_check = in_array( 'noindex', $robots, true ) ? sprintf( $dashicon_format, 'yes' ) : '';
 			$this->add_sub_menu(

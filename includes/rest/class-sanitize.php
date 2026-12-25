@@ -57,7 +57,10 @@ class Sanitize {
 			case 'rank_math_facebook_description':
 			case 'rank_math_twitter_title':
 			case 'rank_math_twitter_description':
-				$sanitized_value = wp_filter_nohtml_kses( $value );
+				$sanitized_value = self::strip_all_tags( $value );
+				break;
+			case 'rank_math_focus_keyword':
+				$sanitized_value = self::sanitize_focus_keyword( $value );
 				break;
 			case 'rank_math_snippet_recipe_ingredients':
 			case 'rank_math_snippet_recipe_instructions':
@@ -152,5 +155,67 @@ class Sanitize {
 		}
 
 		return $sanitized_value;
+	}
+
+	/**
+	 * Strip markup from a plain-text SEO field.
+	 *
+	 * Entities are decoded first so encoded tags (e.g. &lt;img&gt;) are stripped too.
+	 *
+	 * @param mixed $value Field value.
+	 *
+	 * @return mixed Sanitized value.
+	 */
+	public static function strip_all_tags( $value ) {
+		if ( ! is_string( $value ) ) {
+			return $value;
+		}
+
+		$decoded  = $value;
+		$previous = '';
+		$limit    = 0;
+		while ( $previous !== $decoded && $limit < 10 ) {
+			$previous = $decoded;
+			$decoded  = html_entity_decode( $decoded, ENT_QUOTES, 'UTF-8' );
+			++$limit;
+		}
+
+		return wp_filter_nohtml_kses( $decoded );
+	}
+
+	/**
+	 * Sanitize the focus keyword field.
+	 *
+	 * Removes [ ] { } " \ so Tagify can never JSON.parse() the value.
+	 *
+	 * @param mixed $value Field value.
+	 *
+	 * @return string Sanitized comma-separated keywords.
+	 */
+	public static function sanitize_focus_keyword( $value ) {
+		if ( is_array( $value ) ) {
+			$value = implode( ',', $value );
+		}
+
+		if ( ! is_string( $value ) ) {
+			return '';
+		}
+
+		$keywords = array_map(
+			static function ( $keyword ) {
+				$keyword = preg_replace( '/[\[\]{}"\\\\]/', '', (string) $keyword );
+				return trim( sanitize_text_field( $keyword ) );
+			},
+			explode( ',', $value )
+		);
+
+		$keywords = array_filter(
+			$keywords,
+			static function ( $keyword ) {
+				return '' !== $keyword;
+			}
+		);
+
+		return implode( ',', $keywords );
 	}
 }

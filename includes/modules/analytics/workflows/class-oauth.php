@@ -50,6 +50,11 @@ class OAuth {
 			return;
 		}
 
+		// Only users allowed to manage Analytics may replace the Google tokens.
+		if ( ! Helper::has_cap( 'analytics' ) ) {
+			return;
+		}
+
 		if ( ! wp_verify_nonce( $security, 'rank_math_oauth_token' ) ) {
 			wp_nonce_ays( 'rank_math_oauth_token' );
 			die();
@@ -98,13 +103,13 @@ class OAuth {
 			return;
 		}
 
+		if ( ! Helper::has_cap( 'analytics' ) ) {
+			return;
+		}
+
 		if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'rank_math_reconnect_google' ) ) {
 			wp_nonce_ays( 'rank_math_reconnect_google' );
 			die();
-		}
-
-		if ( ! Helper::has_cap( 'analytics' ) ) {
-			return;
 		}
 
 		$rows = DB::objects()

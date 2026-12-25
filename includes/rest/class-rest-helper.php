@@ -12,6 +12,7 @@ namespace RankMath\Rest;
 
 use WP_Error;
 use RankMath\Helper;
+use RankMath\Helpers\Str;
 use RankMath\Helpers\DB as DB_Helper;
 
 defined( 'ABSPATH' ) || exit;
@@ -84,12 +85,61 @@ class Rest_Helper {
 		$object_id   = $request->get_param( 'objectID' );
 		$object_type = $request->get_param( 'objectType' );
 
-		if ( in_array( $object_type, [ 'post', 'term', 'user' ], true ) ) {
-			$method = "get_{$object_type}_permissions_check";
-			return self::$method( $request );
+		if ( ! in_array( $object_type, [ 'post', 'term', 'user' ], true ) ) {
+			return false;
 		}
 
-		return false;
+		// Being able to edit the object (e.g. one's own profile) is not enough.
+		if ( ! self::has_metabox_capability() ) {
+			return new WP_Error(
+				'rest_forbidden',
+				__( 'Sorry, you are not allowed to edit SEO meta.', 'seo-by-rank-math' ),
+				[ 'status' => rest_authorization_required_code() ]
+			);
+		}
+
+		$method = "get_{$object_type}_permissions_check";
+		return self::$method( $request );
+	}
+
+	/**
+	 * Whether the current user has any On-Page capability, i.e. can see the metabox.
+	 *
+	 * @return bool
+	 */
+	public static function has_metabox_capability() {
+		return Helper::has_cap( 'onpage_general' ) ||
+			Helper::has_cap( 'onpage_advanced' ) ||
+			Helper::has_cap( 'onpage_snippet' ) ||
+			Helper::has_cap( 'onpage_social' );
+	}
+
+	/**
+	 * Whether the current user has the On-Page capability for the metabox tab
+	 * the meta key belongs to.
+	 *
+	 * @param string $meta_key Full meta key, e.g. rank_math_robots.
+	 *
+	 * @return bool
+	 */
+	public static function can_edit_meta_key( $meta_key ) {
+		$key = (string) preg_replace( '/^rank_math_/', '', $meta_key );
+
+		$capability = 'onpage_general';
+		if ( in_array( $key, [ 'robots', 'advanced_robots', 'canonical_url', 'breadcrumb_title' ], true ) ) {
+			$capability = 'onpage_advanced';
+		} elseif ( Str::starts_with( 'facebook_', $key ) || Str::starts_with( 'twitter_', $key ) ) {
+			$capability = 'onpage_social';
+		} elseif (
+			Str::starts_with( 'snippet_', $key ) ||
+			'rich_snippet' === $key ||
+			Str::starts_with( 'schema', $key ) ||
+			Str::starts_with( 'delete_', $key )
+		) {
+			$capability = 'onpage_snippet';
+		}
+
+		return Helper::has_cap( $capability );
 	}
 
 	/**
@@ -117,20 +167,7 @@ class Rest_Helper {
 			return $post;
 		}
 
-		if ( ! Helper::is_post_type_accessible( $post->post_type ) && 'rank_math_schema' !== $post->post_type ) {
-			return new WP_Error(
-				'rest_cannot_edit',
-				__( 'Sorry, you are not allowed to edit this post type.', 'seo-by-rank-math' ),
-				[ 'status' => rest_authorization_required_code() ]
-			);
-		}
-
-		$post_type = get_post_type_object( $post->post_type );
-
-		if (
-			current_user_can( $post_type->cap->edit_post, $post->ID ) ||
-			current_user_can( $post_type->cap->edit_others_posts )
-		) {
+		if ( self::can_edit_post( $post ) ) {
 			return true;
 		}
 
@@ -138,6 +175,65 @@ class Rest_Helper {
 			'rest_cannot_edit',
 			__( 'Sorry, you are not allowed to edit this post.', 'seo-by-rank-math' ),
 			[ 'status' => rest_authorization_required_code() ]
+		);
+	}
+
+	/**
+	 * Checks whether the current user may edit a specific object, by type and ID.
+	 *
+	 * ID-based counterpart to get_object_permissions_check() for callers (e.g. AJAX
+	 * handlers) that only have a raw object type/ID pair, not a WP_REST_Request.
+	 * Restricted to the same object types the updateMeta REST route supports.
+	 *
+	 * @param string $object_type Object type: 'post', 'term', or 'user'.
+	 * @param int    $object_id   Object ID.
+	 *
+	 * @return bool
+	 */
+	public static function can_edit_object( $object_type, $object_id ) {
+		switch ( $object_type ) {
+			case 'post':
+				return self::can_edit_post( $object_id );
+
+			case 'term':
+				return self::can_edit_term( $object_id );
+
+			case 'user':
+				return current_user_can( 'edit_user', $object_id );
+
+			default:
+				return false;
+		}
+	}
+
+	/**
+	 * Checks whether the current user may read/edit a specific post.
+	 *
+	 * Shared per-object capability check reused by REST routes and by
+	 * WordPress Abilities API classes that return data for a single post.
+	 *
+	 * @param int|\WP_Post $post Post ID or post object.
+	 *
+	 * @return bool
+	 */
+	public static function can_edit_post( $post ) {
+		$post = get_post( $post );
+		if ( ! $post ) {
+			return false;
+		}
+
+		if ( ! Helper::is_post_type_accessible( $post->post_type ) && 'rank_math_schema' !== $post->post_type ) {
+			return false;
+		}
+
+		$post_type = get_post_type_object( $post->post_type );
+
+		return (
+			! is_null( $post_type ) &&
+			(
+				current_user_can( $post_type->cap->edit_post, $post->ID ) ||
+				current_user_can( $post_type->cap->edit_others_posts )
+			)
 		);
 	}
 
@@ -168,6 +264,25 @@ class Rest_Helper {
 	}
 
 	/**
+	 * Checks whether the current user may edit a specific term.
+	 *
+	 * @param int $term_id Term ID.
+	 *
+	 * @return bool
+	 */
+	public static function can_edit_term( $term_id ) {
+		$term = self::get_term( $term_id );
+		if ( is_wp_error( $term ) ) {
+			return false;
+		}
+
+		return (
+			in_array( $term->taxonomy, array_keys( Helper::get_accessible_taxonomies() ), true ) &&
+			current_user_can( get_taxonomy( $term->taxonomy )->cap->edit_terms, $term_id )
+		);
+	}
+
+	/**
 	 * Checks whether a given request has permission to read term.
 	 *
 	 * @param WP_REST_Request $request Full details about the request.
@@ -176,23 +291,16 @@ class Rest_Helper {
 	 */
 	public static function get_term_permissions_check( $request ) {
 		$term_id = $request->get_param( 'objectID' );
-		$term    = self::get_term( $term_id );
-		if ( is_wp_error( $term ) ) {
-			return $term;
+
+		if ( self::can_edit_term( $term_id ) ) {
+			return true;
 		}
 
-		if (
-			! in_array( $term->taxonomy, array_keys( Helper::get_accessible_taxonomies() ), true ) ||
-			! current_user_can( get_taxonomy( $term->taxonomy )->cap->edit_terms, $term_id )
-		) {
-			return new WP_Error(
-				'rest_cannot_edit',
-				__( 'Sorry, you are not allowed to edit this term.', 'seo-by-rank-math' ),
-				[ 'status' => rest_authorization_required_code() ]
-			);
-		}
-
-		return true;
+		return new WP_Error(
+			'rest_cannot_edit',
+			__( 'Sorry, you are not allowed to edit this term.', 'seo-by-rank-math' ),
+			[ 'status' => rest_authorization_required_code() ]
+		);
 	}
 
 	/**
@@ -297,5 +405,24 @@ class Rest_Helper {
 			);
 		}
 		return true;
+	}
+
+	/**
+	 * Compare a secret sent in a request with the stored one, in constant time.
+	 *
+	 * Fails closed: both values must be non-empty strings. Use this for every
+	 * route that accepts the site API key (or other registration data) as its credential.
+	 *
+	 * @param mixed $known    The stored value.
+	 * @param mixed $provided The value sent in the request.
+	 *
+	 * @return bool
+	 */
+	public static function secrets_match( $known, $provided ) {
+		if ( ! is_string( $known ) || ! is_string( $provided ) || '' === $known || '' === $provided ) {
+			return false;
+		}
+
+		return hash_equals( $known, $provided );
 	}
 }
