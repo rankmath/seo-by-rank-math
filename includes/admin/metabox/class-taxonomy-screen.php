@@ -38,7 +38,8 @@ class Taxonomy_Screen implements IScreen {
 		if ( is_array( $taxonomies ) && ! empty( $taxonomies ) ) {
 			remove_filter( 'pre_term_description', 'wp_filter_kses' );
 			remove_filter( 'term_description', 'wp_kses_data' );
-			add_filter( 'pre_term_description', 'wp_kses_post' );
+			// `pre_term_description` gets slashed data, so it needs the slash-aware filter.
+			add_filter( 'pre_term_description', 'wp_filter_post_kses' );
 			add_filter( 'term_description', 'wp_kses_post' );
 		}
 	}
