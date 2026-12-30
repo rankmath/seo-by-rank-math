@@ -121,13 +121,13 @@ class Post_Type implements Provider {
 			if ( $max_pages > 1 ) {
 				$sql = "
 				SELECT post_modified_gmt
-					FROM ( SELECT @rownum:=@rownum rownum, $wpdb->posts.post_modified_gmt
+					FROM ( SELECT @rownum:=@rownum + 1 rownum, $wpdb->posts.post_modified_gmt
 					FROM ( SELECT @rownum:=0 ) r, $wpdb->posts
 						WHERE post_status IN ( 'publish', 'inherit' )
 						AND post_type = %s
-						ORDER BY post_modified_gmt ASC
+						ORDER BY post_modified_gmt DESC
 					)
-					x WHERE rownum %% %d = 0 ORDER BY post_modified_gmt DESC";
+					x WHERE ( rownum - 1 ) %% %d = 0 ORDER BY post_modified_gmt DESC";
 
 				$all_dates = DB_Helper::get_col( $wpdb->prepare( $sql, $post_type, $max_entries ) );
 			}
