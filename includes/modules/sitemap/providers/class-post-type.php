@@ -119,17 +119,42 @@ class Post_Type implements Provider {
 
 			$all_dates = [];
 			if ( $max_pages > 1 ) {
-				$sql = "
-				SELECT post_modified_gmt
-					FROM ( SELECT @rownum:=@rownum rownum, $wpdb->posts.post_modified_gmt
-					FROM ( SELECT @rownum:=0 ) r, $wpdb->posts
-						WHERE post_status IN ( 'publish', 'inherit' )
-						AND post_type = %s
-						ORDER BY post_modified_gmt ASC
-					)
-					x WHERE rownum %% %d = 0 ORDER BY post_modified_gmt DESC";
+				$posts_to_exclude = 'page' === $post_type ? (int) $this->get_blog_page_id() : 0;
+				$post_status      = 'attachment' === $post_type ? [ 'publish', 'inherit' ] : [ 'publish' ];
+				$join_filter      = $this->do_filter( 'sitemap/get_posts/join', '', $post_type );
+				$where_filter     = $this->do_filter( 'sitemap/get_posts/where', '', $post_type );
 
-				$all_dates = DB_Helper::get_col( $wpdb->prepare( $sql, $post_type, $max_entries ) );
+				$this->maybe_update_query_to_exclude_posts_with_canonical_urls( $join_filter, $where_filter, [ $post_type ] );
+
+				$statuses = "'" . join( "', '", esc_sql( $post_status ) ) . "'";
+				$sql      = "
+				SELECT post_modified_gmt
+				FROM (
+					SELECT @rownum := @rownum + 1 rownum, ordered.post_modified, ordered.post_modified_gmt
+					FROM (
+						SELECT DISTINCT p.ID, p.post_modified, p.post_modified_gmt
+						FROM {$wpdb->posts} AS p
+						{$join_filter}
+						LEFT JOIN {$wpdb->postmeta} AS pm ON ( p.ID = pm.post_id AND pm.meta_key = 'rank_math_robots' )
+						WHERE (
+							( pm.meta_key = 'rank_math_robots' AND pm.meta_value NOT LIKE '%noindex%' ) OR
+							pm.post_id IS NULL
+						)
+						AND p.post_type = %s
+						AND p.post_status IN ( {$statuses} )
+						AND p.post_password = ''
+						AND p.ID != %d
+						{$where_filter}
+						ORDER BY p.post_modified DESC
+						LIMIT 18446744073709551615
+					) AS ordered
+					CROSS JOIN ( SELECT @rownum := 0 ) AS r
+				) AS numbered
+				WHERE ( rownum - 1 ) %% %d = 0
+				ORDER BY post_modified DESC";
+
+				// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- SQL is prepared with $wpdb->prepare() below.
+				$all_dates = DB_Helper::get_col( $wpdb->prepare( $sql, $post_type, $posts_to_exclude, $max_entries ) );
 			}
 
 			for ( $page_counter = 0; $page_counter < $max_pages; $page_counter++ ) {
@@ -427,6 +452,7 @@ class Post_Type implements Provider {
 			o JOIN {$wpdb->posts} l ON l.ID = o.ID
 		";
 
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- SQL is prepared with $wpdb->prepare().
 		$posts = DB_Helper::get_results( $wpdb->prepare( $sql, $count, $offset ) );
 
 		$post_ids = [];
