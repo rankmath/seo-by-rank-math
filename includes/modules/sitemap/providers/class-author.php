@@ -244,12 +244,39 @@ class Author implements Provider {
 	 * @return array
 	 */
 	public function exclude_roles( $args ) {
-		$exclude_roles = Helper::get_settings( 'sitemap.exclude_roles' );
+		$exclude_roles = $this->get_excluded_role_slugs();
 		if ( ! empty( $exclude_roles ) ) {
 			$args['role__not_in'] = $exclude_roles;
 		}
 
 		return $args;
+	}
+
+	/**
+	 * Get excluded user role slugs from the associative multicheck setting.
+	 *
+	 * @return array
+	 */
+	private function get_excluded_role_slugs() {
+		$exclude_roles = (array) Helper::get_settings( 'sitemap.exclude_roles' );
+		if ( empty( $exclude_roles ) ) {
+			return [];
+		}
+
+		$role_slugs = [];
+		foreach ( $exclude_roles as $key => $value ) {
+			$role = is_string( $key ) && ! is_numeric( $key ) ? $key : $value;
+			if ( ! is_string( $role ) ) {
+				continue;
+			}
+
+			$role = sanitize_key( $role );
+			if ( '' !== $role ) {
+				$role_slugs[] = $role;
+			}
+		}
+
+		return array_values( array_unique( $role_slugs ) );
 	}
 
 	/**
@@ -283,7 +310,7 @@ class Author implements Provider {
 		$table_prefix                  = $wpdb->get_blog_prefix();
 		$include_authors_without_posts = Helper::get_settings( 'sitemap.include_authors_without_posts' );
 		$exclude_users                 = Helper::get_settings( 'sitemap.exclude_users' );
-		$exclude_roles                 = Helper::get_settings( 'sitemap.exclude_roles' );
+		$exclude_roles                 = $this->get_excluded_role_slugs();
 		$exclude_users_query           = ! $exclude_users ? '' : 'AND post_author NOT IN ( ' . esc_sql( $exclude_users ) . ' )';
 		$exclude_roles_query           = '';
 		$meta_query                    = "(
@@ -292,13 +319,13 @@ class Author implements Provider {
 			)
 			AND (  umt1.meta_key = 'last_update' OR umt1.user_id IS NULL )
 			";
-		if ( $exclude_roles ) {
-			$exclude_roles_query = "AND ( umt.meta_key ='{$table_prefix}capabilities' AND ( ";
-			foreach ( $exclude_roles as $key => $role ) {
-				$exclude_roles_query .= 0 === $key ? " umt.meta_value NOT LIKE '%" . esc_sql( $role ) . "%'" : " AND umt.meta_value NOT LIKE '%" . esc_sql( $role ) . "%'";
+		if ( ! empty( $exclude_roles ) ) {
+			$conditions = [];
+			foreach ( $exclude_roles as $role ) {
+				$conditions[] = " umt.meta_value NOT LIKE '%" . esc_sql( $role ) . "%'";
 			}
 
-			$exclude_roles_query .= ' ) )';
+			$exclude_roles_query = "AND ( umt.meta_key ='{$table_prefix}capabilities' AND ( " . implode( ' AND', $conditions ) . ' ) )';
 		}
 
 		$meta_query .= $exclude_roles_query;
