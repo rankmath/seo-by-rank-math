@@ -465,7 +465,8 @@ class Redirection {
 			return $this->domain;
 		}
 
-		$this->domain = Url::get_host( home_url() );
+		$domain       = wp_parse_url( home_url(), PHP_URL_HOST );
+		$this->domain = $domain ? $domain : Url::get_host();
 
 		return $this->domain;
 	}
