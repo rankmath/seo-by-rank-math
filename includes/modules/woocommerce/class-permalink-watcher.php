@@ -170,8 +170,6 @@ class Permalink_Watcher {
 	public function add_rewrite_rules( $rules ) {
 		global $wp_rewrite;
 
-		wp_cache_flush();
-
 		/**
 		 * Remove WPML and Polylang filters while getting terms, to get all languages
 		 */
