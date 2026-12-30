@@ -465,7 +465,18 @@ class Redirection {
 			return $this->domain;
 		}
 
-		$this->domain = Url::get_host( home_url() );
+		$home_url = wp_parse_url( home_url() );
+		$host     = isset( $home_url['host'] ) ? $home_url['host'] : '';
+
+		if ( ! empty( $home_url['port'] ) ) {
+			$host .= ':' . $home_url['port'];
+		}
+
+		$this->domain = preg_replace( '/^www\./i', '', $host );
+
+		if ( '' === $this->domain ) {
+			$this->domain = Url::get_host();
+		}
 
 		return $this->domain;
 	}
